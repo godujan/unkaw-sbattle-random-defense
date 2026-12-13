@@ -179,3 +179,17 @@ body.forge-immersive,body.portrait-safe{width:100%;max-width:100vw;overflow-x:hi
  #forgeView #swordStage{height:clamp(135px,36dvh,215px)!important;max-height:215px!important}
  #forgeView #swordArt.v120-art:has(.forge-cutout-frame){width:min(42%,200px)!important;height:calc(100% - 6px)!important}
 }
+
+/* v1.22.1 hotfix: override specificity that kept loaded PNG/WebP at opacity:0 */
+#forgeView #swordArt.v120-art .forge-cutout-frame.has-cutout > img.forge-cutout-img{
+ opacity:1!important;visibility:visible!important;display:block!important;z-index:4;
+}
+#forgeView #swordArt.v120-art .forge-cutout-frame.has-cutout > .forge-cutout-fallback{
+ display:none!important;
+}
+#forgeView #swordArt.v120-art .forge-cutout-frame:not(.has-cutout) > .forge-cutout-fallback{
+ display:flex!important;opacity:1!important;visibility:visible!important;
+}
+#forgeView #swordArt.v120-art .forge-cutout-frame > img.forge-cutout-img{
+ object-fit:contain!important;object-position:center!important;
+}
