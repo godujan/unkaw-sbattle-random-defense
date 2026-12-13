@@ -1,4 +1,4 @@
-/* Sword Forge 1.19.0 — sword-specific UI only; game rules and saves unchanged. */
+/* Sword Forge 1.22.0 — sword-specific UI only; game rules and saves unchanged. */
 (function(){
   'use strict';
   var cachedSwords=[];
@@ -23,7 +23,7 @@
     return '+'+nextLevel+'강 초월 각성';
   }
   function thumbSvg(w){
-    var improved=window.FORGE_SWORD_V119?.thumb(w)||window.FORGE_SWORD_ART?.thumb(w);
+    var fallback=window.FORGE_SWORD_V119?.thumb(w)||window.FORGE_SWORD_ART?.thumb(w);var improved=window.FORGE_CUTOUT_V122?.thumb(w,fallback)||fallback;
     if(improved)return improved;
     var level=Math.max(0,Number(w.lv)||0);
     var form=Math.max(0,Math.min(29,Number(w.form)||0));
