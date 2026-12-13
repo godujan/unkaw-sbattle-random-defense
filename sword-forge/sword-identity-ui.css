@@ -114,3 +114,68 @@
 @media(prefers-reduced-motion:reduce){
  #forgeView #swordArt .forge-blade-v119,#forgeView #swordArt .blade-orbit,#forgeView #swordArt .blade-spark{animation:none!important}
 }
+
+/* v1.22: real transparent weapon art, hard viewport containment in portrait/landscape fullscreen */
+html,body{max-width:100%;overflow-x:clip}
+body.forge-immersive,body.portrait-safe{width:100%;max-width:100vw;overflow-x:hidden}
+#forgeView,#forgeView .game,#forgeView .panel,#forgeView #swordStage{
+ width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+}
+#forgeView #swordStage{overflow:hidden;contain:layout paint;position:relative}
+#forgeView #swordArt.v120-art:has(.forge-cutout-frame){
+ position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;width:min(70%,275px)!important;
+ height:calc(100% - 12px)!important;max-width:calc(100% - 20px)!important;
+ overflow:hidden!important;display:grid!important;place-items:center!important;
+ pointer-events:none!important;
+}
+#forgeView #swordArt .forge-cutout-frame{
+ position:relative!important;inset:auto!important;
+ width:100%!important;height:100%!important;max-height:100%!important;
+ display:grid!important;place-items:center!important;
+ margin:0!important;padding:0!important;
+ animation:none!important;transform:none!important;overflow:hidden!important;
+}
+#forgeView #swordArt .forge-cutout-img{
+ position:absolute;inset:0;width:100%;height:100%;
+ max-height:100%;max-width:100%;object-fit:contain;object-position:50% 50%;
+ display:block;opacity:0;visibility:hidden;pointer-events:none;
+}
+#forgeView #swordArt .forge-cutout-frame.has-cutout .forge-cutout-img{visibility:visible;opacity:1}
+#forgeView #swordArt .forge-cutout-fallback{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:flex;justify-content:center;align-items:center;overflow:hidden;
+}
+#forgeView #swordArt .forge-cutout-frame.has-cutout .forge-cutout-fallback{display:none!important}
+#forgeView #swordArt .forge-cutout-fallback .forge-sword-centerpiece{width:100%!important;height:100%!important}
+#forgeView #swordArt .forge-image-attribute{
+ position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+ font-size:11px;letter-spacing:3px;text-shadow:0 0 6px var(--blade-accent,#fff);
+ white-space:nowrap;z-index:5;
+}
+#forgeView #swordArt .forge-cutout-transcend{
+ position:absolute;top:3px;right:3px;z-index:6;padding:2px 7px;
+ color:#fff2c5;border:1px solid #ffe09a;border-radius:14px;background:#2a2340bb;
+ font-size:10px;font-weight:800;
+}
+.weapon .forge-blade-thumb .forge-cutout-thumb,
+.sword-picker-list .forge-cutout-thumb{
+ position:relative;display:flex;width:100%;height:100%;align-items:center;justify-content:center;overflow:hidden;
+}
+.forge-cutout-thumb img{
+ display:block;position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;
+ visibility:hidden;opacity:0;
+}
+.forge-cutout-thumb.has-cutout img{visibility:visible;opacity:1}
+.forge-cutout-thumb.has-cutout .forge-cutout-thumb-fallback{display:none}
+.forge-cutout-thumb-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.forge-cutout-thumb-fallback svg{max-width:100%;max-height:100%}
+@media(max-width:700px){
+ #forgeView #swordArt.v120-art:has(.forge-cutout-frame){width:min(68%,245px)!important;max-width:calc(100% - 22px)!important}
+ #forgeView #swordStage{max-height:min(32dvh,258px);min-height:145px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ body.forge-immersive #forgeView,body.portrait-safe #forgeView{height:auto!important;min-height:100dvh}
+ #forgeView #swordStage{height:clamp(135px,36dvh,215px)!important;max-height:215px!important}
+ #forgeView #swordArt.v120-art:has(.forge-cutout-frame){width:min(42%,200px)!important;height:calc(100% - 6px)!important}
+}
