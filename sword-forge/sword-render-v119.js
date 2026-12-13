@@ -4,6 +4,16 @@
 'use strict';
 const NAMES=['낡은 단검','쓸만한 단검','무딘 소검','청동 소검','철제 소검','강철 장검','정련 장검','날선 장검','병사의 검','기사의 검','전사의 대검','강철 메이스','왕실 메이스','은빛 세이버','마력이 깃든 검','룬검','고대의 장검','비전검','미스릴 검','정령검','영웅의 검','룬 대검','용사의 검','용비늘검','용혈검','황혼의 마검','신화의 성검','별무리 성검','태고의 신검','창세검'];
 const BASE={a:'#aab8c6',b:'#f4f7fb',c:'#556575',name:'일반'};
+const BASE_METAL={
+  0:{a:'#806f61',b:'#b8a58a',c:'#403930',name:'낡은 철'},
+  1:{a:'#a9adb0',b:'#e2e3da',c:'#4d5963',name:'단검'},
+  2:{a:'#858f96',b:'#aab1b1',c:'#52575a',name:'무딘 철'},
+  3:{a:'#bf8a4a',b:'#edc889',c:'#704a25',name:'청동'},
+  4:{a:'#8795a0',b:'#d6e2e8',c:'#4a5862',name:'철제'},
+  5:{a:'#8fa2ae',b:'#f1f6f7',c:'#475763',name:'강철'},
+  11:{a:'#9b9da6',b:'#ecdfbd',c:'#4b4441',name:'강철 메이스'},
+  12:{a:'#e4be78',b:'#fff2c7',c:'#62482a',name:'왕실 메이스'}
+};
 const T={
  flame:{a:'#ff7d38',b:'#ffe19b',c:'#772e22',name:'화염'},
  water:{a:'#4acaff',b:'#e8ffff',c:'#1a5a8c',name:'물'},
@@ -106,6 +116,7 @@ function maceHead(f,t,col){
   for(let x of [105,120,135])s+='<path d="M'+x+' 62V135" stroke="'+t.b+'" stroke-width="3" opacity=".8"/>';
  }
  s+='<path d="M103 277H137L131 304H109Z" fill="'+t.a+'" stroke="'+t.b+'" stroke-width="3"/>';
+ if(t.elements&&t.elements.length>1){const accent=t.elements[1].color||'#e7ad78';s+='<circle cx="120" cy="92" r="10" fill="'+accent+'" stroke="#ffffff" stroke-width="2"/>';}
  return s;
 }
 function guard(f,color){
@@ -133,7 +144,7 @@ function engraved(ids,t){
  return '<path d="'+strokes[id]+'" stroke="'+t.b+'" stroke-width="'+(ids.length>1?4.8:3)+'" opacity=".83" fill="none" stroke-linejoin="round"/>';
 }
 function renderSvg(o){
- const form=clamp(Number(o.form)||0,0,29),level=Math.max(0,Number(o.lv)||0),ids=(o.elements||[]).filter(x=>T[x.id]),count=ids.length,primary=T[ids[0]?.id]||BASE;
+ const form=clamp(Number(o.form)||0,0,29),level=Math.max(0,Number(o.lv)||0),ids=(o.elements||[]).filter(x=>T[x.id]),count=ids.length,primary=T[ids[0]?.id]||(BASE_METAL[form]||BASE);
  const secondary=ids[1]?(colorValid(ids[1].color)?ids[1].color:T[ids[1].id].a):primary.b;
  const tertiary=ids[2]?(colorValid(ids[2].color)?ids[2].color:T[ids[2].id].a):primary.a;
  const trans=clamp(Number(o.trans)||0,0,8),full=count===7,rich=level>=20||form>=20;
@@ -161,7 +172,7 @@ function renderSvg(o){
  const dagger=weaponType(form)==='dagger';
  const grad='<defs><linearGradient id="'+prefix+'metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="'+primary.c+'"/><stop offset=".17" stop-color="'+primary.a+'"/><stop offset=".43" stop-color="'+primary.b+'"/><stop offset=".64" stop-color="'+(count>=2?secondary:'#dce6ee')+'"/><stop offset=".86" stop-color="'+(count>=3?tertiary:primary.a)+'"/><stop offset="1" stop-color="'+primary.c+'"/></linearGradient><linearGradient id="'+prefix+'hilt" x1="0" x2="1"><stop stop-color="#181823"/><stop offset=".5" stop-color="'+(count?primary.c:'#745740')+'"/><stop offset="1" stop-color="#141923"/></linearGradient></defs>';
  const mace=kind==='mace';
- const swordPart=mace?maceHead(form,primary,col):(
+ const swordPart=mace?maceHead(form,{...primary,elements:ids},col):(
  '<path d="'+blade+'" fill="url(#'+prefix+'metal)" stroke="'+col+'" stroke-width="'+(kind==='dagger'?2.2:3)+'" stroke-linejoin="round"/>'+
  '<path d="M120 '+(kind==='dagger'?65:24)+' V'+(kind==='dagger'?182:216)+'" stroke="#fffdfa" stroke-width="'+(kind==='dagger'?1.6:2.4)+'" opacity=".9"/>'+
  engraved(ids,primary)+accents+
