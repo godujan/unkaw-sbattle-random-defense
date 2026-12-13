@@ -30,11 +30,11 @@ function bladePath(f){
  const kind=weaponType(f),detail=f%5;
  const mid=120;
  if(kind==='dagger'){
-   const w=12+detail*2,bot=186;
+   const w=12+detail*2,bot=224;
    return 'M120 55 L'+(mid+w)+' 107 L'+(mid+w-3)+' '+(bot-15)+' L120 '+bot+' L'+(mid-w+3)+' '+(bot-15)+' L'+(mid-w)+' 107 Z';
  }
  if(kind==='short'){
-   const w=16+(f-2)*2,top=29+(f===2?10:0),bottom=210;
+   const w=16+(f-2)*2,top=29+(f===2?10:0),bottom=225;
    return 'M120 '+top+' L'+(mid+w)+' 93 L'+(mid+w)+' '+(bottom-30)+' L120 '+bottom+' L'+(mid-w)+' '+(bottom-30)+' L'+(mid-w)+' 93 Z';
  }
  if(kind==='saber'){
