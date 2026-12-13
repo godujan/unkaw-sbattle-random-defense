@@ -2,7 +2,7 @@
    Rendering only: no stats, persistence, random rolls or game rules modified. */
 (function(){
 'use strict';
-const NAMES=['낡은 단검','쓸만한 단검','무딘 소검','청동 소검','철제 소검','강철 장검','정련 장검','날선 장검','병사의 검','기사의 검','전사의 대검','사자 검','왕실 장검','은빛 세이버','마력이 깃든 검','룬검','고대의 장검','비전검','미스릴 검','정령검','영웅의 검','룬 대검','용사의 검','용비늘검','용혈검','황혼의 마검','신화의 성검','별무리 성검','태고의 신검','창세검'];
+const NAMES=['낡은 단검','쓸만한 단검','무딘 소검','청동 소검','철제 소검','강철 장검','정련 장검','날선 장검','병사의 검','기사의 검','전사의 대검','강철 메이스','왕실 메이스','은빛 세이버','마력이 깃든 검','룬검','고대의 장검','비전검','미스릴 검','정령검','영웅의 검','룬 대검','용사의 검','용비늘검','용혈검','황혼의 마검','신화의 성검','별무리 성검','태고의 신검','창세검'];
 const BASE={a:'#aab8c6',b:'#f4f7fb',c:'#556575',name:'일반'};
 const T={
  flame:{a:'#ff7d38',b:'#ffe19b',c:'#772e22',name:'화염'},
@@ -138,7 +138,7 @@ function renderSvg(o){
  const tertiary=ids[2]?(colorValid(ids[2].color)?ids[2].color:T[ids[2].id].a):primary.a;
  const trans=clamp(Number(o.trans)||0,0,8),full=count===7,rich=level>=20||form>=20;
  const prefix='sf19'+String(o.id||0).replace(/\W/g,'')+(o.small?'t':'h');
- const col=full?'#fff7c9':primary.a,blade=bladePath(form),gY=weaponType(form)==='dagger'?224:235;
+ const col=full?'#fff7c9':primary.a,blade=bladePath(form),kind=weaponType(form),gY=kind==='dagger'?224:kind==='mace'?228:235;
  const mainName=NAMES[form]||NAMES[0];
  let accents='';
  if(count>1){
@@ -160,15 +160,20 @@ function renderSvg(o){
  const arc=full?'<circle cx="120" cy="135" r="73" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 12" opacity=".75"/>':'';
  const dagger=weaponType(form)==='dagger';
  const grad='<defs><linearGradient id="'+prefix+'metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="'+primary.c+'"/><stop offset=".17" stop-color="'+primary.a+'"/><stop offset=".43" stop-color="'+primary.b+'"/><stop offset=".64" stop-color="'+(count>=2?secondary:'#dce6ee')+'"/><stop offset=".86" stop-color="'+(count>=3?tertiary:primary.a)+'"/><stop offset="1" stop-color="'+primary.c+'"/></linearGradient><linearGradient id="'+prefix+'hilt" x1="0" x2="1"><stop stop-color="#181823"/><stop offset=".5" stop-color="'+(count?primary.c:'#745740')+'"/><stop offset="1" stop-color="#141923"/></linearGradient></defs>';
- const svg='<svg class="forge-blade-v119" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+html((count?primary.name+' ':'')+mainName+' +'+level)+'">'+grad+ring+arc+
- '<g class="blade-weapon"><path d="'+blade+'" fill="url(#'+prefix+'metal)" stroke="'+col+'" stroke-width="'+(dagger?2.2:3)+'" stroke-linejoin="round"/>'+
- '<path d="M120 '+(dagger?65:24)+' V'+(dagger?182:216)+'" stroke="#fffdfa" stroke-width="'+(dagger?1.6:2.4)+'" opacity=".9"/>'+engraved(ids,primary)+accents+
+ const mace=kind==='mace';
+ const swordPart=mace?maceHead(form,primary,col):(
+ '<path d="'+blade+'" fill="url(#'+prefix+'metal)" stroke="'+col+'" stroke-width="'+(kind==='dagger'?2.2:3)+'" stroke-linejoin="round"/>'+
+ '<path d="M120 '+(kind==='dagger'?65:24)+' V'+(kind==='dagger'?182:216)+'" stroke="#fffdfa" stroke-width="'+(kind==='dagger'?1.6:2.4)+'" opacity=".9"/>'+
+ engraved(ids,primary)+accents+
  (rich?'<path d="M120 68l7 12-7 12-7-12z" fill="'+eColor+'" opacity=".75"/>':'')+
  '<rect x="112" y="'+gY+'" width="16" height="'+(316-gY)+'" rx="4" fill="url(#'+prefix+'hilt)" stroke="'+col+'" stroke-width="2"/>'+
  '<path d="M114 '+(gY+9)+'l12 9-12 9 12 9-12 9" stroke="'+primary.a+'" stroke-width="2" fill="none"/>'+
  guard(form,col)+
  '<circle cx="120" cy="'+gY+'" r="'+(form>=18?7:5)+'" fill="'+secondary+'" stroke="#fff7d9" stroke-width="2"/>'+
- '<path d="M104 312h32l-4 13q-12 13-24 0z" fill="'+primary.c+'" stroke="'+col+'" stroke-width="2"/></g>'+particles+'</svg>';
+ '<path d="M104 312h32l-4 13q-12 13-24 0z" fill="'+primary.c+'" stroke="'+col+'" stroke-width="2"/>'
+ );
+ const svg='<svg class="forge-blade-v119" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+html((count?primary.name+' ':'')+mainName+' +'+level)+'">'+grad+ring+arc+
+ '<g class="blade-weapon">'+swordPart+'</g>'+particles+'</svg>';
  if(o.small)return svg;
  const desc=count===0?mainName:count===7?'전속성 · '+mainName:count>=2?count+'속성 융합 · '+mainName:primary.name+' · '+mainName;
  return '<div class="forge-sword-centerpiece" style="--blade-accent:'+col+'">'+svg+
