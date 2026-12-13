@@ -1,4 +1,4 @@
-/* Sword Forge v1.19.0 — center-locked sword art, distinct 30 silhouettes, visible fusion evolution.
+/* Sword Forge v1.21.0 — center-locked sword art, distinct 30 silhouettes, visible fusion evolution.
    Rendering only: no stats, persistence, random rolls or game rules modified. */
 (function(){
 'use strict';
@@ -17,43 +17,96 @@ const html=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const colorValid=s=>/^#[0-9a-f]{6}$/i.test(s||'');
 function weaponType(f){
+ f=clamp(Number(f)||0,0,29);
  if(f<=1)return 'dagger';
  if(f<=4)return 'short';
  if(f<=9)return 'long';
- if(f<=12)return 'great';
+ if(f===10||f===21||f===25)return 'great';
+ if(f===11||f===12)return 'mace';
  if(f===13)return 'saber';
  if(f<=19)return 'arcane';
- if(f===21||f===25)return 'great';
  return 'divine';
 }
 function bladePath(f){
- const kind=weaponType(f),detail=f%5;
- const mid=120;
- if(kind==='dagger'){
-   const w=12+detail*2,bot=224;
-   return 'M120 55 L'+(mid+w)+' 107 L'+(mid+w-3)+' '+(bot-15)+' L120 '+bot+' L'+(mid-w+3)+' '+(bot-15)+' L'+(mid-w)+' 107 Z';
+ f=clamp(Number(f)||0,0,29);
+ const shapes=[
+ // 0: old chipped dagger; intentionally asymmetrical and short.
+ 'M120 116L133 147L131 181L137 199L123 221L108 201L111 184L106 166L111 147Z',
+ // 1: clean apprentice dagger, narrow double edge.
+ 'M120 76L134 124L133 193L120 224L107 193L106 124Z',
+ // 2: blunt short sword with a noticeably flat tip.
+ 'M109 83Q120 80 131 83L137 192L120 224L103 192Z',
+ // 3: bronze leaf short sword, swelling near center.
+ 'M120 56Q141 102 147 153L134 202L120 225L106 202L93 153Q99 102 120 56Z',
+ // 4: angular iron shortsword.
+ 'M120 52L141 108L139 183L120 224L101 183L99 108Z',
+ // 5: basic long sword.
+ 'M120 15L139 91L139 187L120 224L101 187L101 91Z',
+ // 6: forged longsword, slender fullered tip.
+ 'M120 9L137 93L134 191L120 224L106 191L103 93Z',
+ // 7: sharpened longsword, aggressive shoulders.
+ 'M120 8L146 92L140 120L149 153L135 194L120 228L105 194L91 153L100 120L94 92Z',
+ // 8: soldier sword, heavy straight broad blade.
+ 'M120 12L144 90L144 188L120 230L96 188L96 90Z',
+ // 9: knight sword, piercing diamond silhouette.
+ 'M120 6L143 93L139 185L120 230L101 185L97 93Z',
+ // 10: true two-handed greatsword with very broad blade.
+ 'M120 3L161 72L160 179L171 196L120 238L69 196L80 179L79 72Z',
+ // 11–12 mace are rendered by maceHead, without a blade.
+ '',
+ '',
+ // 13: curved saber.
+ 'M129 9Q166 49 153 93Q132 142 150 218L119 220Q129 145 136 91Q146 48 129 9Z',
+ // 14: magic sword with fractured flanges.
+ 'M120 12L143 77L132 105L151 132L135 184L120 230L105 184L89 132L108 105L97 77Z',
+ // 15: runic sword.
+ 'M120 8L151 78L141 115L151 156L136 193L120 230L104 193L89 156L99 115L89 78Z',
+ // 16: ancient sword with very broad stepped edge.
+ 'M120 9L158 74L148 107L162 137L145 180L120 232L95 180L78 137L92 107L82 74Z',
+ // 17: arcane rapier tapering slender.
+ 'M120 4L130 77L129 174L120 231L111 174L110 77Z',
+ // 18: mithril sword, winged blade.
+ 'M120 6L145 74L160 108L141 133L145 190L120 232L95 190L99 133L80 108L95 74Z',
+ // 19: spirit sword curved leaf blade.
+ 'M120 13Q152 74 143 107Q157 154 135 187L120 231L105 187Q83 154 97 107Q88 74 120 13Z',
+ // 20: heroic sword.
+ 'M120 4L153 77L151 176L162 195L120 236L78 195L89 176L87 77Z',
+ // 21: colossal runic greatsword.
+ 'M120 2L174 63L169 145L182 184L164 202L120 244L76 202L58 184L71 145L66 63Z',
+ // 22: hero blade with split shoulders.
+ 'M120 4L154 74L140 110L156 138L143 187L120 238L97 187L84 138L100 110L86 74Z',
+ // 23: dragon-scale blade.
+ 'M120 4L151 70L139 103L159 127L144 162L155 183L120 236L85 183L96 162L81 127L101 103L89 70Z',
+ // 24: dragonblood sword.
+ 'M120 4L161 70L150 124L168 143L143 198L120 240L97 198L72 143L90 124L79 70Z',
+ // 25: twilight giant blade.
+ 'M120 3L174 64L164 119L185 156L161 198L120 245L79 198L55 156L76 119L66 64Z',
+ // 26: mythic sacred sword.
+ 'M120 3L161 68L148 114L166 156L149 191L120 241L91 191L74 156L92 114L79 68Z',
+ // 27: star cluster sword.
+ 'M120 1L151 52L163 83L145 117L168 142L147 204L120 242L93 204L72 142L95 117L77 83L89 52Z',
+ // 28: primordial sword.
+ 'M120 3L165 65L153 105L176 150L157 193L120 242L83 193L64 150L87 105L75 65Z',
+ // 29: genesis blade.
+ 'M120 0L159 48L173 73L159 118L182 150L160 201L120 245L80 201L58 150L81 118L67 73L81 48Z'
+ ];
+ return shapes[f];
+}
+function maceHead(f,t,col){
+ const royal=f===12;
+ let s='<rect x="114" y="52" width="12" height="235" rx="5" fill="#674938" stroke="'+col+'" stroke-width="3"/>';
+ s+='<path d="M114 170h12M114 204h12M114 239h12" stroke="#c1a076" stroke-width="5"/>';
+ if(royal){
+  s+='<path d="M120 34L139 55L162 58L164 91L150 109L153 134L120 145L87 134L90 109L76 91L78 58L101 55Z" fill="'+t.c+'" stroke="'+col+'" stroke-width="5"/>';
+  for(let i=0;i<6;i++){let a=i*Math.PI/3,x1=120+Math.cos(a)*29,y1=91+Math.sin(a)*33,x2=120+Math.cos(a)*50,y2=91+Math.sin(a)*51;s+='<path d="M120 91L'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="6" stroke-linecap="round"/>';}
+  s+='<circle cx="120" cy="88" r="17" fill="'+t.a+'" stroke="'+t.b+'" stroke-width="3"/>';
+ }else{
+  s+='<path d="M98 54L142 54L151 74L151 120L142 142L98 142L89 120L89 74Z" fill="'+t.c+'" stroke="'+col+'" stroke-width="4"/>';
+  s+='<path d="M100 57L109 39L120 56L131 39L141 57M90 86L73 94L90 103M150 86L167 94L150 103M100 141L109 159L120 143L131 159L141 141" fill="'+t.a+'" stroke="'+t.b+'" stroke-width="2.5"/>';
+  for(let x of [105,120,135])s+='<path d="M'+x+' 62V135" stroke="'+t.b+'" stroke-width="3" opacity=".8"/>';
  }
- if(kind==='short'){
-   const w=16+(f-2)*2,top=29+(f===2?10:0),bottom=225;
-   return 'M120 '+top+' L'+(mid+w)+' 93 L'+(mid+w)+' '+(bottom-30)+' L120 '+bottom+' L'+(mid-w)+' '+(bottom-30)+' L'+(mid-w)+' 93 Z';
- }
- if(kind==='saber'){
-   return 'M132 13 Q167 38 153 85 Q133 134 141 211 L118 211 Q135 129 136 91 Q144 49 132 13 Z';
- }
- if(kind==='great'){
-   let w=32+(detail*3),tip=10;
-   return 'M120 '+tip+' L'+(mid+w)+' 77 L'+(mid+w-5)+' 174 L'+(mid+w+6)+' 191 L120 233 L'+(mid-w-6)+' 191 L'+(mid-w+5)+' 174 L'+(mid-w)+' 77 Z';
- }
- if(kind==='arcane'){
-   const w=22+detail*2;
-   return 'M120 16 L'+(mid+w+8)+' 74 L'+(mid+w-9)+' 104 L'+(mid+w+4)+' 123 L'+(mid+w-6)+' 185 L120 226 L'+(mid-w+6)+' 185 L'+(mid-w-4)+' 123 L'+(mid-w+9)+' 104 L'+(mid-w-8)+' 74 Z';
- }
- if(kind==='divine'){
-   const w=30+detail*3;
-   return 'M120 10 L'+(mid+w)+' 80 L'+(mid+w-3)+' 177 L'+(mid+w+8)+' 191 L120 232 L'+(mid-w-8)+' 191 L'+(mid-w+3)+' 177 L'+(mid-w)+' 80 Z';
- }
- const w=21+detail*2;
- return 'M120 18 L'+(mid+w)+' 85 L'+(mid+w)+' 185 Q'+(mid+w-5)+' 207 120 225 Q'+(mid-w+5)+' 207 '+(mid-w)+' 185 L'+(mid-w)+' 85 Z';
+ s+='<path d="M103 277H137L131 304H109Z" fill="'+t.a+'" stroke="'+t.b+'" stroke-width="3"/>';
+ return s;
 }
 function guard(f,color){
  const type=weaponType(f);
