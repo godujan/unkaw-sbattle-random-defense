@@ -62,3 +62,55 @@
 @keyframes concept-orbit{to{transform:rotate(360deg)}}
 @media(max-width:700px){#forgeView .sword-concept-render>svg{height:calc(100% - 1px);width:auto;max-width:82%}#forgeView .sword-concept-render .concept-nameplate{font-size:9px;bottom:2px}#forgeView .sword-concept-render .concept-transcend-label{top:4px;right:4px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){#forgeView .sword-concept-render>svg,#forgeView .sword-concept-render .concept-spark,#forgeView .sword-concept-render .concept-orbit{animation:none!important}}
+
+/* v1.19: pixel-stable centered hero, distinct ordinary blades, visible multi-element upgrades */
+#forgeView #swordStage{position:relative;isolation:isolate}
+#forgeView #swordArt:has(.forge-sword-centerpiece){
+ position:absolute!important;inset:0!important;left:0!important;top:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0!important;transform:none!important;
+ filter:none!important;animation:none!important;overflow:hidden!important;z-index:7;
+}
+#forgeView #swordArt .forge-sword-centerpiece{
+ position:relative!important;inset:auto!important;flex:0 0 auto;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:min(88%,300px)!important;height:100%!important;max-width:100%!important;
+ margin:0 auto!important;padding:0 0 16px!important;
+ transform:none!important;filter:none!important;animation:none!important;
+}
+#forgeView #swordArt .forge-blade-v119{
+ display:block!important;width:auto!important;height:calc(100% - 10px)!important;
+ max-height:100%!important;max-width:100%!important;flex:0 1 auto;
+ margin:0 auto!important;position:static!important;
+ object-fit:contain;overflow:visible;filter:drop-shadow(0 1px 3px #000c) drop-shadow(0 0 9px var(--blade-accent,#e8bf8a));
+ animation:blade-float-119 3.7s ease-in-out infinite;
+}
+#forgeView #swordArt .forge-sword-caption{
+ position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+ max-width:95%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ font-size:clamp(9px,2.2vw,11px);font-weight:900;letter-spacing:.02em;
+ color:#fff3db;border:1px solid var(--blade-accent,#edbe80);
+ background:#101019db;border-radius:20px;padding:3px 9px;
+}
+#forgeView #swordArt .forge-sword-rank{
+ position:absolute;top:6px;right:3px;background:#3b285cd9;border:1px solid #ffdfa1;
+ color:#fff5cf;font-size:10px;font-weight:900;border-radius:20px;padding:3px 8px;
+}
+#forgeView #swordArt .blade-weapon{transform-origin:120px 166px}
+#forgeView #swordArt .blade-orbit{transform-origin:120px 148px;animation:blade-orbit-119 20s linear infinite}
+#forgeView #swordArt .blade-spark{animation:blade-spark-119 2.4s ease-in-out infinite alternate}
+.sword-picker-list .forge-blade-thumb svg.forge-blade-v119,
+.weapon .forge-blade-thumb svg.forge-blade-v119{display:block;width:28px;height:39px;max-height:100%;margin:auto;overflow:visible}
+@keyframes blade-float-119{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+@keyframes blade-orbit-119{to{transform:rotate(360deg)}}
+@keyframes blade-spark-119{from{opacity:.3}to{opacity:1}}
+@media(max-width:700px){
+ #forgeView #swordArt .forge-sword-centerpiece{width:min(86%,240px)!important;padding-bottom:11px!important}
+ #forgeView #swordArt .forge-blade-v119{height:calc(100% - 3px)!important}
+ #forgeView #swordArt .forge-sword-caption{font-size:9px;bottom:1px;padding:2px 7px}
+ #forgeView #swordArt .forge-sword-rank{font-size:9px;top:3px;padding:2px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #forgeView #swordArt .forge-blade-v119,#forgeView #swordArt .blade-orbit,#forgeView #swordArt .blade-spark{animation:none!important}
+}
