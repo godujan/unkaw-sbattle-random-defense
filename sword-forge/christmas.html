@@ -25,10 +25,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 #collection .snow-card{min-width:0}#collection .snow-card img{width:56px;height:56px;object-fit:contain;vertical-align:middle;float:left;margin:0 4px 3px 0}.snow-card button{width:100%;margin-top:4px;min-height:36px}#forgeDetails{color:var(--muted);font-size:12px}.timing b{left:var(--target-left,52%);right:var(--target-right,27%)}
 .gift-scene{height:110px;display:grid;place-items:end center;padding-bottom:12px;background:radial-gradient(ellipse at bottom,#477c80,transparent 70%);overflow:hidden;margin:8px 0}.gift-box{position:relative;width:86px;height:54px;background:linear-gradient(130deg,#de5757,#9d223e);border:2px solid #ffd2bb;border-radius:4px;box-shadow:0 6px 16px #0006}.gift-box:before{content:"";position:absolute;left:-7px;right:-7px;height:16px;top:-4px;border:2px solid #ffd0aa;border-radius:4px;background:#ea7774;transform-origin:left bottom;transform:rotate(-28deg) translateY(-13px);transition:transform .25s}.gift-scene[data-step="1"] .gift-box:before,.gift-scene[data-step="2"] .gift-box:before{transform:none}.gift-box:after{content:"";position:absolute;height:100%;width:13px;inset:0 auto 0 calc(50% - 6px);background:#ffdc72;opacity:0;transform:scaleY(0);transition:.25s}.gift-scene[data-step="2"] .gift-box:after{opacity:1;transform:scaleY(1)}.gift-box span{position:absolute;top:-34px;left:0;right:0;text-align:center;z-index:1;font-size:23px;opacity:0}.gift-scene[data-step="2"] .gift-box span{opacity:1}.gift-status{min-height:22px;color:var(--gold);font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){.gift-box:before,.gift-box:after{transition:none}}
-</style><script src="assets/snow-swords-2026.js?v=1.40.7"></script></head>
+</style><script src="assets/snow-swords-2026.js?v=1.40.8"></script></head>
 <body>
 <main>
-<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.7">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
+<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.8">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
 <section class="map" aria-label="크리스마스 마을 지도">
  <div class="snow"></div>
  <div><h1>산타의 눈꽃검</h1><p>눈꽃검 한 자루마다 대성공 10회를 채워 6종을 모으세요.</p></div>
@@ -94,7 +94,7 @@ function odds(state,hit=false){
 function resolveOutcome(state,hit,random){
  const rates=odds(state,hit),roll=random*100;
  const result=roll<rates[0]?0:roll<rates[0]+rates[1]?1:roll<100-rates[3]?2:3;
- return {result,next:{...state,turns:state.turns-1,greats:state.greats+(result===0?1:0),dry:result===0?0:state.dry+1}};
+ return {result,next:{...state,turns:state.turns-1,greats:result===3?state.greats-state.greats%10:state.greats+(result===0?1:0),dry:result===0?0:state.dry+1}};
 }
 let state=load(),timing=null,message='',zone='forge',giftStep=0,giftMessage='';
 const labels=['대성공','유지','실패','파괴'];
@@ -131,7 +131,7 @@ function render(){
  $('forgeStatus').textContent=done?'눈꽃검 6종 수집 완료':'대성공 '+progress+'/10 · 남은 타격 '+state.turns+'회';
  $('odds').innerHTML=odds(state).map((p,i)=>'<div>'+labels[i]+'<strong>'+p+'%</strong></div>').join('');
  $('odds').hidden=done;
- $('forgeDetails').textContent=done?'':state.dry===3?'이번 타격은 대성공 확정':'정확한 타격 시 대성공 +3%p · 대성공 외 결과 3회 연속이면 다음 타격은 대성공 확정';
+ $('forgeDetails').textContent=done?'':state.dry===3?'이번 타격은 대성공 확정':'정확한 타격 시 대성공 +3%p · 대성공 외 결과 3회 연속이면 다음 타격은 대성공 확정 · 파괴 시 현재 검 0/10';
  $('strike').disabled=!eventOpen()||done||!state.turns;
  $('strike').textContent=timing?'타격! 금색 구간에서 누르기':done?'눈꽃검 6종 완성':!eventOpen()?'이벤트 종료':!state.turns?'선물 광장에서 타격 충전':'타이밍 강화 시작';
  $('result').textContent=message;
@@ -151,7 +151,7 @@ function strike(hit){
  const before=state.greats;
  const {result,next}=resolveOutcome(state,hit,Math.random());
  save(next);
- message=labels[result]+(result===0?' · 대성공 +1':result===3?' · 검 재제작, 누적 대성공 유지':' · 누적 대성공 유지');
+ message=labels[result]+(result===0?' · 대성공 +1':result===3?' · 현재 검 대성공 0/10부터 재시작':' · 누적 대성공 유지');
  if(next.greats>before&&next.greats%10===0)message+=' · '+swords[next.greats/10-1][1]+' 획득!';
  render();
  const img=$('snowWeaponArt');
@@ -203,7 +203,7 @@ $('collection').onclick=e=>{
 };
 for(const button of document.querySelectorAll('[data-zone]'))button.onclick=()=>showZone(button.dataset.zone);
 window.addEventListener('storage',e=>{if(e.key===STORAGE&&!timing){state=load();render()}});
-if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.7';
+if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.8';
 render();
 </script>
 </body>
