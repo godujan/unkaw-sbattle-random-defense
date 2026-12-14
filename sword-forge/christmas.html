@@ -21,13 +21,17 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .codex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}details{border:1px solid var(--line);border-radius:9px;padding:8px;background:#0c2633;font-size:13px}details[open]{border-color:var(--ice)}summary{cursor:pointer;font-weight:700;min-height:28px}details p{margin:3px 0}small{color:var(--muted)}
 .snow-weapon{height:clamp(125px,25dvh,205px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#43b5df40,transparent 65%);border-radius:10px}.snow-weapon img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 9px #61c7ff)}.snow-weapon[data-tier="rough"] img{filter:saturate(.48) brightness(.82)}.snow-weapon[data-tier="frost"] img{filter:drop-shadow(0 0 12px #8bf0ff)}.snow-weapon[data-tier="complete"] img{filter:brightness(1.18) drop-shadow(0 0 20px #a9f9ff)}.snow-weapon img.struck{animation:snow-hit .35s ease-out}@keyframes snow-hit{35%{transform:scale(1.1);opacity:.73}}@media(prefers-reduced-motion:reduce){.snow-weapon img.struck{animation:none}}
 </style>
-</head>
+<style>
+#collection .snow-card{min-width:0}#collection .snow-card img{width:56px;height:56px;object-fit:contain;vertical-align:middle;float:left;margin:0 4px 3px 0}.snow-card button{width:100%;margin-top:4px;min-height:36px}#forgeDetails{color:var(--muted);font-size:12px}.timing b{left:var(--target-left,52%);right:var(--target-right,27%)}
+.gift-scene{height:110px;display:grid;place-items:end center;padding-bottom:12px;background:radial-gradient(ellipse at bottom,#477c80,transparent 70%);overflow:hidden;margin:8px 0}.gift-box{position:relative;width:86px;height:54px;background:linear-gradient(130deg,#de5757,#9d223e);border:2px solid #ffd2bb;border-radius:4px;box-shadow:0 6px 16px #0006}.gift-box:before{content:"";position:absolute;left:-7px;right:-7px;height:16px;top:-4px;border:2px solid #ffd0aa;border-radius:4px;background:#ea7774;transform-origin:left bottom;transform:rotate(-28deg) translateY(-13px);transition:transform .25s}.gift-scene[data-step="1"] .gift-box:before,.gift-scene[data-step="2"] .gift-box:before{transform:none}.gift-box:after{content:"";position:absolute;height:100%;width:13px;inset:0 auto 0 calc(50% - 6px);background:#ffdc72;opacity:0;transform:scaleY(0);transition:.25s}.gift-scene[data-step="2"] .gift-box:after{opacity:1;transform:scaleY(1)}.gift-box span{position:absolute;top:-34px;left:0;right:0;text-align:center;z-index:1;font-size:23px;opacity:0}.gift-scene[data-step="2"] .gift-box span{opacity:1}.gift-status{min-height:22px;color:var(--gold);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){.gift-box:before,.gift-box:after{transition:none}}
+</style><script src="assets/snow-swords-2026.js?v=1.40.7"></script></head>
 <body>
 <main>
-<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.6">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
+<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.7">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
 <section class="map" aria-label="크리스마스 마을 지도">
  <div class="snow"></div>
- <div><h1>산타의 눈꽃검</h1><p>눈꽃 대장간에서 산타의 검을 +10강까지 완성하세요.</p></div>
+ <div><h1>산타의 눈꽃검</h1><p>눈꽃검 한 자루마다 대성공 10회를 채워 6종을 모으세요.</p></div>
  <nav class="stops" aria-label="이벤트 장소">
   <button data-zone="orders" aria-pressed="false"><span aria-hidden="true">🎁</span>선물 광장</button>
   <button data-zone="forge" aria-pressed="true"><span aria-hidden="true">⚒️</span>눈꽃 대장간</button>
@@ -36,12 +40,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 </section>
 <section class="panel" id="orders" hidden>
  <h2>선물 광장</h2><p id="orderStatus" class="muted"></p>
- <button id="orderButton" class="primary">선물 포장하기 · 무료 타격 +5</button>
+ <div id="giftScene" class="gift-scene" data-step="0" aria-hidden="true"><div class="gift-box"><span>🎀</span></div></div>
+ <button id="orderButton" class="primary">상자 덮기</button><p id="giftStatus" class="gift-status" role="status"></p>
 </section>
 <section class="panel" id="forge">
  <div class="swordline"><span aria-hidden="true">❄</span><h2 id="swordName"></h2></div>
  <div class="snow-weapon" id="snowWeapon" data-tier="rough"><img id="snowWeaponArt" src="data:image/webp;base64,UklGRnItAABXRUJQVlA4WAoAAAAQAAAANQEAMgEAQUxQSAURAAABDMZtGzmS+i970503PiNiAli/a1E3ZJnAnlwMe3JFBlDwvwWJlqvQmvgP1AgAJFOeA4bIaWPD/smQbFv/iMzudWbp7OW1zbW2bdu2vY+9bdu2bdu2bWPZa7oyM7LjQ/d096yLivvpRsQEeLG2XbVt27baZOYIQBQ4BOSHmsyS51QcA2Y5A8AkeU6JipmZVy05/+9bssh/htLUkhExAfi/aDIamyX0JYMholNGgszFYVT3XvDWQhUcrY8xmwv1eS/XloUzFo910kw9Gd5cLtKZ9U/6gkyF6fdf1UPIm8CZiscOWqRCbwKbCtPDGlKsjxsOMhTGYt05SSp0X3hD8fiPBml4hthQGM9ozCJJuhcHm4nDcwtARKFnwZuJx4fakcT6d4NBRsI0/FdW+lTobvBG4vGXdovopKg/49lGiCovnUeQphDWhDMRh/XjrTKo6ZVmcpX+LwYS5NeRIAMhmvO3dASYpJruB28gHkdqLRinUH+ni8k8mPp/XY/MpqC7wptHBTtplPmgTxFbBzk8pqGVLJJCWB3OODxWrKXUoGIWkVTTm83D4UotGpyQmCaPBpuGo8WmpNiTStOangFnG7hQa6kFmsf8/WAiw+C7p/6NGnTAiEP/Am8XVLl7V7sBaoeDqu9VyC6YHv3Ds06oZiTdHM4sKnhJK/QOGQZ9GGwVxP7bA5YkhjXhjMJhg6ikpszW9H6rIKq+3EoGiTqIRW09sEk4HKC3wKw3TVJNX+1LZBGovpVXmIrdug6cRTAdr/+XCESMtKvVX+tPZBIY/i0VXSPRP8DBJD1uawfzHYCSZNLCIKOgU5dQRZWgb/clq8Dha5hLobfBWwWd2G6xwqCmt8EZhcPt7RYx51CK+ht9ySYYg384S7AppqmLg03CYy89gl1S6B7kTYLpKT0i9tBwD9giHC3TndKBYg4iKU1fhNgeyONWrQETYE5S6HXw9lDB7hoTiwM7kajbwVtDBaPGSZRFl/L3I+BNgTzmeFeDdExEskjQN+aEJzsg3D33h62w6iLA0b5aFiArIAx4z60VFl3uKDrpr31ANsC00hfNyqKbiHV9f3liG8Co6bVyTyTG6QvBBuBxSisjTUCBDUEvgIMNMo38wxkTZnT5VJ6xGNgI4PGRdgyYmB8FvR0OZkAvbHW02R6IujW8GTAG/aBJRLKAXhA6bgTIDOBwkwbJucFNpEVvBcMOPf6kQSRn7dwwPPSP8IbgsGISEcnDHSoQ9bXgDIEwxzhNrbgrzklzg02h35capemUA3Nq+6ACMgV+a5Yo7VEQLJHwlIaU2poUFY52JZwpONykRW8wOhbeGM7XWpKmKqnqiOw/cMZwWguwh+TP5nBCS5uVo+1rDkf3igmUtocxeBymhXRSwJ6+tH3M4Zgm6oqYd0c7wBzO64FZ54H4/weHa1pwD92t/dEYGHdpkKYqKv2GQ4yB8HgPDhNGDE6zBQK/0UxhiqUrrGHw9xob+kvuA1sCY6lCkuQMqCTmTMbR3vMgQ3DYQoNIzuJwxHQ9x4wwBU8HaiEiWekAVGSx1mJZsB2Qu/tUKwAKg61x0wNQsQNHT/2b0V1e9DlmMgOPt7eDe5pWhbcC5oE/Pus9CXo7PBlBBQe1wn2NsiG8DTgsNJHAfE4VFHSkXwxlsgAm/4QWRm4AlHHQm8AW4CpnaBErjhjOpJruR1z+iEb+XG9NJtXBZErd+lV/otIHxqrTUl3RC0KRNoeDATr8SUsGIwF3pFTTE8AwQY/72rHEZMRcoS9VHNmAw/K3CFQ7V1hIcS142CA5+lwr2eVBnycmI0AFL2oFVO/B7nCwQoen/9PouDp0/AiQGRC6PtPYlrqh6KsMQ2Q8rKFBBVQ7NVGzQ6+EMwSHC1tyeu1QeEPwOLSJpFOsHrofnCn8pSW22FN1a1Nw2FGj5JwB55eivpoxrFNPDTkTfWdGsRTYEBjLBWncRxLMWNQYlqpJ6gRLTl3QGFaMKYnknagCKnFOXsAUHFbPsdeAcJI1rFsPneoZhlNHGcMm2jlmw9oSxrC5BmncwGJc1hi27yXNor4SnCnsqUWnTMirrmsKHn/vHTUrurMxHN8LeXboX+ANweEKDa3ABtHuKGO4XYuecDsUPc8YHukhVfZI0Vvg7IBQ+UBjTwIITDCq+hqTJfT9sq1+g1W/7gcyhME/auppdoIEQ38YbAiMp/3zvAoQQsfPbQgOzyW4wgSIHJcGm4HHA60Asc8BUTeBM4S3tSOYV3FH0D8bgsMn2sG0GweFngJvBkRfa2UPTGgX9G44MgLC4F+3ANTEIcAghaif9IUVONrkrIDKmoskmboI2ApwbjsSQPFCpNC94G2AqP/nZwWHlz0EtgGPXbTEzKVIylPnI7YAcu6VeuH+1PREOAuoYHctAmCCDGACFSTFNHk0uPSRw7y/SARwzCWSgj7bh6nsMaovaBDAKVhjJBL1apQ9cl1XayHtCGA/ATCSoAcylzvGokVMnaFzpJ1ZjbI4uNQRBn2hsTeWgYio5x/mBpU7ds9paHDJK0r7+eCSB8bjHXI3RK2l/XJYySOqvtkBFpgCImrxH6PBpY4xekpOInjBNH1ELawLV+octteiBaDTNUAlgj5u7c+l70KttYairrDhenCpo+q7WqQkIj31LiekuaHQT7tAJc5hzVjEmJK06NZuNqUY0upwpY3I45L6tO6iKEJPXqBJKIqie1r9xPJGxOj/tTYPqVcEFSBF1VxX1VeIyhrIY3t957Tdt9r+r8+qxAYvBSLpC//afKsDr3hL1wGXNbDbf4sqGvlv3Sn2BPtq/TA0re5+AJU3MADnnPMOe9VbYldtR4K9c86h7DtCI1VxvRaSRyyQlfPbzhMayZW8sadlZ4pI4gppFgm6Ozxskci/prEZOJ+JJP15CJE1eFyiQXKXs6iPwFkDKvhnL4hkkaDnwZuDx869YW5yrD1QBbv35L5zDKKK4zSIFzbcB2cN7N2zGnslS9RP+zAbw8PvnnMLLgEqL0PVEogfdveUr7SC20mrf1oeFe8IRAZAHrh7xndbBdkBDIg2Zj0A5D2XPwYGLfb6v7VCv0Q6ourUi/df1gOgssfoe8znk9pZWYFOQCcIojrt9dPO3BVc7hgrvakaj6AXGZmzmGKtFus6YTSVO8ZKNZ1WiwFgPxonEQNJKRVp3ApglHNyTah65tMfawrsOM9zFDMiIY1dHQ7NmcoVAUQA4Ptgtj/NqFdw/TRlVkRS1K1QoSZEAJcpht97XjAaHbDpZMILZ/qoJ8MTABBhwH5d4PLkMNtD45sREVexeQT7WAx6JRyaEpP76NUF4MqSx4hn9btR1NBIHp9r9Qp1lPKUBagnIv+qfrMMfCkij2Gv6pS0C3xPFX5li+w8NzmI+jIx9eAxeupM/WV1eC45xN4DK72h3bX8/lB4IgKIqnhpq1cw90lf14zY41qt1XTixgA7Ki3kKlUCBhzarUFSofd3oeqYiCvgL4+2ojIO+kf0YSJyFcZJWqQUtHbV6gC8d6WEHIAB2578mdajiKRCn5gbABMw8JpWuaBHsygT1kfz6hkakoikrMVN2w0DwGWkgjXP3+E1tbUS9HFrP37jUl2gEXu9p0dc1SdEO977rMdX+y+091saEwhxK6rnbX3i5vClgypY5FdVj6MyjKO1mR8++9JPqrXAe0PY/u+H73w6WTWIqEBEUdRVa1vAUblwDmt+q90hsE+glqyqGqKwiTnGUWiqGqPkHkEkhpoUfwVciSAPd9QMDSI4pUoKMYkIjoERC4I9SMQkuWWyiEhMetEAeC4LDpjvUZUoLTjKOYtI7vFUplSmJnGriEio6TsrAY7KAQb+62etJcmtTrXcibPAHrbkLJJiodMvWhhlkGjQgZ+r1JLk1gHv4y73SUoh6eTLFyIqAXPeqfUZoa17yraxCGuxO+vbK5WAxlWe03pNpCOSUpLeca+kGJNkEXEpJP1sV4BQAsnB/+kHLToRQ1bVFCSzaRHBLCIStTGF2F6qae2IAWCHcuiAue7RmFoTSUG1+Onzn1VTALgKQEUkiU549YEnfshaLxIdIFmSxKDvrQw4lEcPnK2pSEmyiDSJos/8bYnBfYesc6NovS+IJE3nzkvA4JVP+V4LGMRYD6IXDoAnlEnnsH9UVU0hieQssT5tb/S40U9nnWMbSMxjNgbIMYC5HtFb0JeoOl279wQ8SiZ7bP/vta8bq1qPkiXJlE3hPBOxr2KN/0XAPUnboOqIiF0FXfe3I6BG0y/OHbXtxvCM8skAMHSdC6dqEElxC1QJTakPPtiOiCB3K5EGfQSeCE0dfv8DS5TWPrl2FwA4lFL2jgAs+raGoHeiQj2gwq/mf3jGUTv2lFs929ktJ5FHzx4PnLdb+8Xz7gBmxyiv5CqY81OdqdtQhdCjx4mqxaTJQTV0LKjWJ0+YpnoxWiEaMSbVxy+FiiOUXo/Rv+jE0XAtsHvs2X2WW3ChlU8co1FEpB0g6g9nbDhq7tFb3Xmv51bgX9ap66GCUuyw9EeThoHRYtcKaD7XLVq0B3HozcPRfM4qWiU8N2YNeJRkxmxnzt0aQI6Z2QPXa9ESydHuA7xjYsdos8+BC8KhNDNQQeuM5o4Gfpxjbqf4w5Hk0JzaIIBRoonQaY8dNLVV2wPw6DQzTJCY39TUgkBt33soU8eskGjYm7klpZ7feSJZh8OZWuQ2pdCj4czjinp7oW4fjDs0tJODnghvHA7XdeQfJYb+m/DYsQNSrAxnHIz5J+bUhuh3Q8Cl5b9Lh6XrOQkTIknHDAcZB3Hfc2JsI8pxzLBOYvxLgzNJDwDDPj2tpXEm5WK0iTBWycKMTpzHSBYPeW7CnCZCGPCZxtSUuUwEwMtaR5L06/4gAyH0+6oFkULPgYOJ9P9aY2oPGwHRk1qnDjAShzO1qCQ1PR7eSI7XAnRZCj0DzlbILjKTg9u4yUwubqIgUugDYAsh/O4zrVNXwdnIkB81xCzoflbS7wsNOpMdbQSMR7TgoNDdyh/RLOHxz5aSrGUBNCs4HNuTkvKMUeCSR0SYFRkPtjZzkbJHs4rDbS1JWr7szbKEp1qRQo+FtxBC5QOtU3eBbcS9rxWSLIXeAmchYFytZZQLvdBIHLbSisNY395MttBwUpYHG8kGLUXdDc5I/qF1Iuj+8BZCoNe1MpBCj7cSflsrqCAS9BY4CwHhyTbuBZuIw/FasEek0IvhjGR3LdCZk8RVwUayXSuSa4uayZZaJ0RWNpPdtYxy0lXhTITcw1pwGPREMhEifKx1Iuo7IDIQxvpTBMcpT1oBbB+MxSdoclKifj0fkXk4/EtDnpKg+8MZyD712EaqbwFvINdrazlHPYw8WQfhOU1tXQLzIPT/vK2kHw4i63C8RT3mdpOuz944KjhQi7Zqex2qpkEeK/wmqS342zrwbBcO2Hacxtw+bfz6gLMKwqBTs8bcyarh8vlBRlE98ktNKXeUlHTMGd4mmE7S6ZI7JGmGHk3OJIhwv4aOBb0RTCYBoqFf5NgJMOrHA4hglB4b1ZN0JKW0DhzM0uMODc2YC3oNPOySsejklJqMpTFNXZzYMOBwsXaLtFXTW8GwTObVf9TQVtRftiTbAGP+LzTITM5RP54PBON0WH6yRJhIMnZReJinxw71omaISNDdUYGBepyjtSYiIoU+BEcWQtz1loYsWURSyL/ORwwTdVitO6bcpNCd4GGkHodozDmLBD0HDlZK3r2oMWeJ+tbvmMwEDqtKEpEYVoODoTpcoEEKvRoOlkrc/9N6kX+ei8hU4LBhnql7w8NYPc7WR8mRtRANfHgxOBgsw2QJZDIg/L///7sGAFZQOCBGHAAAsGkAnQEqNgEzAT5hLpNHpCIhoSTb6JiADAljbuF2q/ovumrpel/nXoT19/Mf2/zB80HUXk+c8ee//h+or+x+oJzkv3P9Q/7YftJ7tX+4/a33I/1r1Bv6X/h///7Vv/b9iX/Ef+D2HP5h/rvTn/d74OP7n/0f3E+BH9m//r7AH/q9QDhAP5R+KX6zeMf98/JXzL/Fvl/8R/bvPxwN9NWav7o/0P8Z6I/8LwB+OeoF+W/1XzZvqewKtn6AXt59v/6n9y8XzUO8CewB/MPL7/N+Ap9t/0fsBfz3+0f9L/KfmV9M/9h/7v9Z51v0r/P//D/W/AL/NP7N/2v8V7Z3tO9DX9dxeG2opTl7ySACyqXtH1e7HIWlUZtqKVPqTjTu0e2ZlGJ2mvAicqRgEkyQy8bZzTjedDUW7awHqbvapFyIl3jwxiSZIZeNtRJ8H3XKtZx7I+JpiF0k3Q8YrxO8/l0RExwZqHLxtqKVRmz2+o+aC/z5bU96DhNX6eIWo8RRIGMShYKMPDLxtqKVRmQqXyJwQA2nSLTRHtz+zqm+bJu6nkT7i3Zejqt3jbUUqjNs0olfv8f9gyZweF+6BRbkpWFyt8ZEIX4jxtqKVRm2ntZuc4nUyJHn/8A4giTxRtz88wtxUc4ZcfukqjNtRSqMxDMLj4TYLfoGYMLYc4dXgyiMjvz2e2xCJfTNJkhl420+EtDiWPO7+xjzFJ6VZ9SXgJ0oZKHg8HCkpiziJhpe1huJJMkMvG0GkoqD5G7WVdCqtWLibu3/lTskwaLN5iP7Lgu6ZUEpc2yOXjbUUqfwyRs2ftkW6Oq4+sIvppEH39VtuobAgdtJpkfvxyzSChA+2xcCzHC6oY//mYXz5FSZCDJA6wouvASTJDLVuSNRWugxXIQga06wyqb4cRT7ajrKPTIGCFpS87qfqgBttbRrAjgW5bEQ21nq42o8Hva4yTwyDLxtqKU8uK28Jy8cUv2gpszHtRHVoXZObailUZtmaaJsTSZavLC4+TAJJkhl4208vQHib1XIzv8DneNtRSqMyUAPuGEGMqnJDEDPl+6ZNBqTcSSZIZeNtPhGKUi6snYUpcYNp+2Hb9bYB1vLgA53jbUUhNn++4zTEaDJJzvG2opVGbaoNRSqMxAA/v/kv/EZRag7lK99mfAeWLc9vEHfLSn3lhXoP+AEK4Z53skJ8PoHCNPRsgR8gvGRB/v1ALsR+EKmd7QRPDANaVoI/En3mdIvSKty/4wYYk6FNKoOLeW6+31Poy2K4bIdYAoc5Teh/r1gKkptb7Uh8R9q04P6dPZN0N9wEc1lTeh5kdnTpntWHSLOzkzw9oMnbK7PYekcMSednfHdjAYEj5GQIYXrYD18KuOd0nkrfbOLZq1Ffb7kX2SvUffc86l1A+wJNwAe40MT/lWLn2dRQVIQBopnoaPQ6/VDcfc1H80ASbvlr6mtnn6iIGxsr2kdLVi5ciHLsmsBh0hFSeoQB6d1XC8LDEifaZTJQWnKCZjkh0QivT8IhPaMa9KxwOkZn9f2Qj191ij61K1CyVtVRp1vYl7FC/2VjsIlemPol1dfndBEdy9WL5Wer/l+1otg7aeWve+Mv9FUDidKPEPrOSKMNQoY5Gb84bQjrcSHJXvFGpj8Su7RAsANYtop8YGj6jiINWFXmyvQE6vkcqZujSyCXsOlxLiHapGvzNJrBbuAe/fWV4Er0q82WhPbOh9i/6fwF0MTT9d6UIulDTWNwwmyobYCDE/Qvk5N+TqB5Nr5eGm77OOe5q2ADCkjakLL+zv2ofLmSB9Mopqc2BAYjJgsuD/zWj4N9opBTANeSo5SRzva1E/jOUczOBl7brijBMuS39S33g6tKcI9rXI4NiImfDRmt3h3XSH/KSIFyRxny01dMh4AimER8+ttPL3JdnQOxg2XhJx7n+N+jBVaEBf+uXyeab48P4V2eyD7dshc3H60OKfU5zX9sMzpkNhCnQG2Hw8WwxSkHwC9zIuk69WV+v1a+kNsOQnm21aXH/M4wHedTIc3oyXDHbTS2+Um3XMu3aZwtl/Rz1uC45gM+NToolbsInyhAhfQbdgps5suOL01yAauVD4p3huvSVZr4JQCOcVqhHRT+CF3HKWqNNCaedveLz8KX22jesW3Ja/FRWl/9LyzS970ApDVZ4e7uWIo+4nuPi8SQOcTnR1dXerQnLicekoBa5Wu8l95v8eCzRNZi/XyF4d2DYPSmbJpqqTaTNTlnRJThzDivdcUXBAZZx16+iebKnv2OCTpGvgtJr/JIHKeKYcAhj2BgMu0nBpI258EWescqo52kXQIBYi0tOX5hl0JQiWQ/dyxkMyA9SZO/e1RSZFP52Iext9US/ttM6hZZGffBoMGgvNSizDOZGbxTnCYe1zXvf+70LYJty6nYOFNvqOlz8ajrzcc+ysARWRzSjCk2qY+8oXFuYqkyxKsKvkq++zdbXvulqNXZu/loAYXh+27yXiPMn1ctGMMQKM41AkaRRswDz7U52rVveQrjvQ0AmExylCZip4mAV3lORXhPJdUHM8IJ3uJc3QNFQv2CTRkoEzRJIR95WX9DFjovZbSW5h93HsvGQZYY/Cg36jasGRPOH/39lceMt1u4Qg6LT5t8QF6DZ6xeIT14DeonkjZXdnNdhf4q/6lxFb25BXKSJh+QEY36cspNlbyiGKi9Pg1yQt2urQ+MwEiSO0RJZ4zuaYDkpSer9F95GgkMVjn4TJwsWtZFT9q5yWIGlTek9MllJok2v9c8056jcwFxhf39ELVn2/r0i9wiCwe7trnW2dtGwk2ZUCrzrd/rP4Z1U426bKQHNwBjSp9QN+HxyPsJdXAEkD/sVb5S494JDPIpdZPF9fGgQXZIIzibSZw842o4G9VEh0atSDaLaJrUXDMoaimRfiBYs1d84iDBp01a7m4fDfZ2Pml5JvhWtG4HZ8WF/qptrKEtiy7dpEz18dOauzWr9YOg22Po36SxrzgO6AJezzX8ImARa9yxvKAlw5w5qJFTmaP+CJuPNfTE0hxjDM6L0/T5bz6AdnLXaUjV5pBedWgcQxEBfHLNJm0BfDsoZsriTkVheWN4qNWTRE3/jMZxDtceKGlgPIpGPcvLi8ij3qlUz1WYx4wl9Y8LVgcini3P7odlcD38GeGdM3qh+TpuesUnPceYOyShL/10cy8AvyQoFwAJkxNg9iupnHSsj9t/PChzRap4ksg/VlvCCSPpUXfz0rygvzVcuKdAHMv1wDZGhEZxBAJ4S16vV63dEfyqAxhFObM4bhM7Sg4g8XCVaTxL6cjNNqWetXjFhaBvUZ/yFQPb3ilKf3XTvm7SxYTnK055GxvUavTImnFSFvRiArLYm+/qWtZaxtmBt/jYeYhwtXCMq1b0Oci50NYHiPYPGDHiA9obbmKg+4tRKPos8md7GrS0hT8UrdEr6FiGkyYvEr8IIRJSaDZH3itc2IqtwkYEPb84JTAcMTUKvY88gTHw6zLZzHUBHdX0skLUPv1oow/jAiKjad0ifIFG/kLjAInt+S4E/E3uEKmdC0L5fwwT+ymSUNHWXfbP6y6aBsrKLQTI1m17WP0kh3Iss8EgvKr+SypwX+8DaEzTBFVNUbMz8679ppvZdGP/k5C65Ky1FtGpUo5nkDyQVjUUMp4/J0Cy3Nr0QmrbxlhwXgYeZ8OfafbtNz6x9sxyFER5h5nXYl/wYCfofp9QipOmBitkf0GJCqNujk+FaD8LNHGwAN2l8ZyzsKlRI6ClFA8feIjV9MJTOixrwbz8gtvBw6F2+YFn0AZ68FIaNrvDsAj8QK3OTWBPVoQlqjGEhbSsFamtZRsu2fGKPuAqMJfdZ7VlIvXb64otkjY5u4ptguiBZ3WRXTK9ZrBK7PkJs2I6p9dAXoPSr/0L1t5Loz2IrgIIGEg4TSe1UCxH4jANcB3ajfx+3JfZ24WmvqWhVpCQeQ/tpyvUH6gmE8regGRncZzTpnrtNV62eLROyEA3T9FxaHXv+oRg6M/zVILLpRcHx4nlfI3+2gimsmTbdUNGdOLti2ZyBPiMK9ECTQ9Up260Q0+6QZriEh81KNGEx6yyQP/Aid7Xm/3+dwJto7RDZzm3lli0WK3f4onbN+YrMRiQ9mw8MQjprwb+NDhtC1axqwCTSHQGZDcjZSgzkhYjy/IZRm9Q6/bjU9hUeAGaw2jBAnR4QKdF+v3h/LOdM6GGDlhQ+o4q/IIMHBnAkgrN0OMLhv0yIBnqIzCWsTZodjd+KlrlB2lq3vGI9e3f2kB2mKR08BqeLV2/D+AFUTAe+l7uKP5qIJXlWTwqt9u6PDsVLW9U+UBo8HBDdQgxxrq0llLcHMjU+A/WKKmvapiWEDsOIgfdkb4+hCkWMJEp0htGpViqmMHOxlhdSHNYSezLlNzxsTN6mKOBST0VzJp8V8LFU+zZBXavoSYerfXBd7qmOrdImbq66U8jPSxLsPyQveZKj7+pjyHzSClnIrLTk/TD6AecBZm9OCARxCIycyI5zB5dR1R8A7vjaa90gXf88eVeQKeGW7PP1hbxS+paZLp86m6QYSDgvXsAoc/3CuDIqjeH5Lv1t/tLjHpVPG78Fhn/IbCvODBCnjj5WGp4CRpQr7kWVyhlSQZMF4W0qdoCgl5P3Pi0r+1gh2AU8M1jpR1d0Hl2QhOSV0J/hsa4UG0KkFvVO3ZoJiPZE44uXKQZNILbfXY8BiborVzg+AivfaQUGST2V8vLQwPk7WgT2i6ypVP0afyQfI0NZHzuQXe/XtTCpIEh/pb+nOe2MhT341p51bV88r2rTf4a/55H0k5Ol+PjxU+EvtDox4uR7WeJVIyXm9+uJqtdVyWUy76gAimto/xyhFQlar/wWaMeC1RYDnU57i59ZJxW7btUOQnKCe3DZ8F1SB+pQg/zgrLB1gTzFEoXD6Nnbvqz2Q5DaJ0hKbJ2oUY9sGB+jdzjQpPwAsHJdv96ZFjASNkaWN0jbX18rebHYe8KyLKoExARD68/l3f4xsFKyxZmBd7vXIrvwZ7zUAj8P7MUwE8SIQ3AWpZBDXugcF01lAH35Z04rWIls417ocsaZAEuYtj2IH21PvwmbjHNuGwYJLxdzYfSD7DRnKbob5xV8HvWXHs0vA+RWTY+b+hJDGwsTs6+8BJIfsPffj6kNv42GIN9FJCN60h8U62TnN2uMVGznyJnCjfbW4QODgF8b6qS9tSTl1OpAjQOHPD2DZeVFUKT+na7Ck0b1XSjX+O9FLAVQq4AviEEsz+l6fUsp/p9uLS9LZ5J+KcJKzbXknQxVL3JLLTyTC/GYs7NFSFaADWyboBFfQjPee1uQIj65OW5a5yIfMoZQE64YC3tiOzlgWqriRBHumYvATwEtpkKpX7Of8JjeMGZdqQxU9hkMx/xu60lXklho/Z5ZkejWYJTKMwB58cTjF7M1SGiquuvVkktUp4J2iVWyYYvU1bY8TI6Wt7ipehqOFzMrjAp6f84BDZE8Om1qEvUU89Fn4OKxUrp9EqoxUQ7oLQRJJd6c/AQ40lbN0v4f8QTGkCwclosXbKtgVR6jGdViZC9VQDHzhyMw2nGmCTRabVXO6Wf4VcTb83IOl2jTRLltz6HZFXlK99XX/9UD+y+7YUSlzmWWRvFzui+t6SUUQExUm1FMeDyu2YwpwavkpflmfoFjYJJmTQZa3Mc9Qg5IiZzPUw3mEWWjZHObbsHOQZkddHWW8o5UQIjsHYwnggvl8GIOLV5PnRUjTOyIpmlRl8rKVn5ChYPqMSlf5lF5u7kIDMoK0cvFHD8gP+y/xeuKB1jZt0TmtXNJdxra0HpBmuus5vPovwsqU75CYPZ/DzM1N7DskUyAr6BNHyquDTI6wMcyWaWSO6aIJSnkPqMSf+huE39UgIpQ2QHMMtsrNWSLp4CcsnyMZTaeE2l02uE8gTmhhemvP3k/rAoCbsc8p4MEtOHdBFqW1m/DYmP6EbX7DLPnw68e4AC9W+DPjoBPxaK5CZZYS9R2O7ABy0rHsYLesPXRA+YS3GvJY95+RR39EaBJWiMVkVH+LMwW/0z76fiDzaqHXdHZDkBr/XXtzZDob84fA6gVvKIiaBZmcb2SCerKCOSfp2i6bcntXmiD1nkJMeDy13Vn5JHwWpusLgYlpClqRd8fCquYkrekluYpXd/C+7rvqNAMooAtJQqkjMUbPRiYn3hu5lINtWVUgIJtWB4myn3E6BVSqCrr4DALG3WTRXhl1Z+L2cLe+oEUVgii1qjo8w0IR1okarobtqFzy7+s+Pni987wI18bazYsj3ktXnOaxo4fMngxtvc8rwLzXITxxh1KDVa4dpfxqh/qT34a5asju75DdVoP++338dMuGAYsCcXYDxbsFaMFuEC1tYt3BS/5SA5Fa0w7zz9ubq/MabI2Ww+Ui/9TdYU+YCdLCNkYpf8BrxY0MKKCNABxETsYdus7/GcRo+DLj9xN7BvDd5jJQ2dN+dLeMX5SGmGaBFUbxE6SSo2pGL/5UwC4ls7tw2dmYcAYYpjHaGXPmuellX44SM4M+BU2f99Lk5eFdfi9rqA4zOPj4+x+/SuLSEXmu/6QBOxo6QzlWRqkdcAx6KKoQ9PbjQ+oQFQQMbzOltUOroXdBJtVAob2kACs1xe4v7ipWUEBO3tpJMhOavl/PkDB1x7tHxpygLsXikkP7TS6trViC/LAxXck7RS3Qe7jbrjShI3CPKNbTxUnRb85TK8UDq9YS/b0MRFfZHYSLVeAITzjvIv6IIC9iYO6g8j1W6bHlGb37NtMay3nQhMQ+NToKE2R140wAIIcpDewDgB5fTl11FSlEW4+mEprIuffB4MOCKeAZZYs5iGujF2mzrORXpvN1mgEY7FU2xwpBrVIqsPCeYpm8zJ7RQqWm0XgiTU/grtrUgpPAzSlajln5UuMS+ZV+BJiPPfkyZwD3hqCct8hzXo3sHmLt986aF+ogLoSDZJ/7iUv/NuJZGKzvAPsnQZC1ESqLcNuWSbdAo23eZfu2JJJjRD3xRSx69XMNOGEok6EeeuHJxD6YY1ftgIeV0rq469YG7625moafpaRAxKtM1kLMgaoNPjHS0RhBlyW1nZ9Ikpu8ap3yvieVsTwmTAH6i0/OOAYJvMMpqW1I2rQ+iz+LJVIPeqf0HI5Mwm8kjTZt3iUK6uVK/yR91Ag9UbW9I4lVzg8UQfjTrmSzVHJXZwpTfevPO64JJF6JpqDZqNir4+yDeDcYPyDKm/Rul+0eh9tN5+NFa2fPLs1rFiCMDHJy8xksHz8SbkZrseMtAZlNwhQOJ9zCyQTAFVcvwHEiiVpMATz0jd2lDEKvEbiaXq5U/EGje/7K7RDrr7Q+F3zj0LhwBBIL8xOn0hwLRigDmO0dCwgKTEN94wq2mxwciJs2TTiUxi4EwjkpdQFIBU2cwayvtmJrOVOmQgVH7xxjwEgrinmK0/T5aaQWbzIGxJbroKVNuiNtPN/DEnE4OPD8jqMPkBc2LkQN9I2l477cYOsYuJ8RoRBTnpCuL986jNjqNxFKqWBzRv37xtYce3VQ0mPbM0cpbqzHuNLPWwP+rYhKLtYAQ9m56WNvOq5Kt/iz61TNNDPnurlWCDc/lRCkQ6/odbhyN0gSDJ2lcM5bo0szHt27THGtlW09EXDTqmXkB+WoN6Y/lzJnC66BD18Hq2LBlp5n7i0i0lEOcp5gjD7BiqjLCIABx36/wcVzp+gm6x+sQ4DG8F5IFasIf3o81F9MNTKMnZ3q33kGpfC/XX+/tZo3931QRvSfC/G06w1PW+n5HQU3WNW0whzLOcARl7e6LZ1KW1OSkbeWuzP7DWyEoTgu8R35mpaaI47GxAw8uL2uHsuAL/fuZLtQLcVV9oSZfGndSoz7r8OyEhO4LNSJVJtVF6VXwer5TasWeHDoniiMOP0VP11kND5P6rbFeOByQGfI3FPL+lbZlC/W7j/UpehrkZGMO5+tjoX9ymSi16JZXAPXd5cOlWPYctAIGFPk6sHKBf+isjeAJj1MqM7xVr7Q7jVXJuGI16TZ2RrlRzh+BOi+qUmAyN5PV6xkDNRsceoo9/z/xGKCFh7OZ125+hCBX2DXW4yTwnfinKlx6+v1Uk1w36TBHSAIZnrZycg4carlEs3zZDXBAppu0D5iIRbGL1+j3jRD/vgI3KzPHf3j4Blhuo70JLAzPQHnKh2eRF1/oAVe6of5uZksZViqhLTqKgmkXQFTozZYVGkescdhOn3DHvEK9C0U82/9JGWGY6efOKlWYpcY3ck4nGK2bX+WmJr1BiOj6keYW/RLfnRAgsANWtS7vZBXWNbTECHkRiC2yPfvoIWVnpXpxc6ZonmVCDUBar1zZ0rDg+b5KIDBhRoU3OIpQDpK/A4dFYYTg5hSOgLO0Du42Eo4vIxwQwhErMQ8KnxLCsuZpG7w22/mVgfflARCJ//MGgCHegLAcAaFOumstdXGEoSUc1KXiKQHytL4KeUKF9fsw+MHqbc9f3sPIzkdhC2HxkO2XRKjo/IbcIt9uJIETyQbyDq1j4sRAgdsu7Wa8moYZo3jP8tARtKSMFyfDSL/ezfJLSlbgccYUw6wEeTzU65Ce9Dm3l6WccTh1Ls0o6ixlPb0XgGZYUUggsURzX1wAl0fId3TN7C1V03nKL6rgYzaJackNdgkxwiLWxk7q1Je+z+fNoL/77pdPLv7KSdwoijnPdCyHeXofR9YeW+zHKZasmahV/pQxQZQ7H32SRsW3DPB0jtUQn+mSLnSLrKSaigNeU1/d2KTUqvLXcesKtHHRcU5MM+Rlzf3ydQeXVX+SOykMrbDizWwpHpMxYD+l7aXZSNDi1zMPCLyvSBAp9vA3pJmN5cYxGNbILEwi+IVcBZHX0FyP+DgfzVdFpTWGHpmZkL/r4wPGbEk3DL/xI4eX4zimxZwJVME7Gu4w22jzyJ8wR20Is+mBSQDCFUZYp9uLaJ0gxxBALpyBWXKoYogiVemjunoCOyS2x72XxrFbLbB0kPLFi0oNeW8iP3/PTLrWqbVhzmajPOSlN7o9rAeBgUCDsXj+4lYWsdMcO8LV5pTb+kmIRRZuax1u9/5YiPUpHKF0aOA7d70SP17d2xHrRGkCpz5aQ4vl7lIxALjPRKHF4yCAOmAH4g2lTo0bbPFaJFtWaFKf8ZxaWGjaHFaOBNLOPDtHhXU4XRQVI2GvCYRzGJkaxvdQQeYbB28ORiA/6lZestDV/VV2HmwUeWN4NhwNcH4UTH8GTHHzmzMUX5JtuPg78HolZLnlDemvIS5vHOLoq540bQBPhD8U2kmV8OQQ5NYmSLSTS1qmhTesb9HB4hx/ql2JwyKlzZpCA0ObI31SqXFJ2R7v3FKZ0Ulm7DjYS3lvsHaUqWMWeAHfzn7DxvcSDC1YIp4bTr+7xsMW5ALArcpMCkPRPcRGAhzJHCByMS5GJk30SPw60Fm2eqAJ0Gc1IuC46Q6K01EVXOjd7/Keb2NQem6TNM1b1Vgn9bBn/4eU2ayKawL/U2UsXlIPOiGI7plAaPTbykdf2lEkfFzKfjwJxKWDEmZY7l6lCjigFedQVeCRlQi1LyeI2HDZ/sp3VW4uuzjBzvy4w6KOhnEtNP9ZofPtYSFhF3H3QPIklaT6StgnJAAq8vTL1EknlYOl5YwS7DojhpoQAAAAAAA=" width="400" height="400" alt="미완성 눈꽃검"></div>
- <p id="forgeStatus" class="muted"></p><div id="odds" class="odds"></div>
+ <p id="forgeStatus" class="muted"></p><div id="odds" class="odds"></div><p id="forgeDetails"></p>
  <div id="timing" class="timing" hidden aria-hidden="true"><b></b><i></i></div>
  <button id="strike" class="primary">눈꽃검 강화</button>
  <p class="result" id="result" role="status"></p>
@@ -54,48 +59,52 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 </main>
 <script>
 const STORAGE='forge_christmas_2026';
-const START=14, END=27;
+const {swords,byId,unlocked,equipped,bounds,image}=window.SnowSwords;
 const $=id=>document.getElementById(id);
-const dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
-function eventDay(now=new Date()){
- const parts=Object.fromEntries(dayFormat.formatToParts(now).map(({type,value})=>[type,value]));
- return parts.year==='2026'&&parts.month==='12'&&Number(parts.day)>=START&&Number(parts.day)<=END?Number(parts.day):null;
+const dateFormat=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+function eventOpen(now=new Date()){
+ const {year,month,day}=Object.fromEntries(dateFormat.formatToParts(now).map(({type,value})=>[type,value]));
+ return year==='2026'&&month==='12'&&Number(day)>=14&&Number(day)<=27;
+}
+function mainClears(){
+ try{
+  for(const key of ['dragon_sword_forge_edition_v15','dragon_sword_forge_edition_v14','dragon_sword_forge_edition_v13']){
+   const raw=localStorage.getItem(key);
+   if(raw)return Math.max(0,Math.floor(Number(JSON.parse(raw)?.stats?.delivered)||0));
+  }
+ }catch{}
+ return 0;
 }
 function load(){
- let raw={};
- try{raw=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
- const count=(key,max)=>Math.max(0,Math.min(max,Math.floor(Number(raw[key])||0)));
- return {level:count('level',10),best:count('best',10),spent:count('spent',75),orders:count('orders',14),streak:count('streak',3),equipped:raw.equipped===true};
+ let old={};
+ try{old=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
+ const count=(n,max)=>Math.min(max,Math.max(0,Math.floor(Number(n)||0)));
+ const greats=count(old.greats??old.best,60);
+ return {
+  best:count(old.best,10),greats,wrapped:count(old.wrapped,1000000),clearCredits:count(old.clearCredits??mainClears(),1000000),
+  turns:count(old.turns??(5+count(old.orders,14)*5-count(old.spent,75)),15),
+  dry:count(old.dry,3),equipped:old.equipped===true,
+  equippedId:byId(old.equippedId)?.[0]||null
+ };
 }
-function attempts(s){return Math.max(0,5+s.orders*5-s.spent)}
-function odds(s,timed=false){
- if(s.streak===3)return [0,0,100,0];
- const base=s.level<5?[0,0,78,22]:s.level===5?[0,37,48,15]:[8,29,48,15];
- if(timed){base[2]-=3;base[3]+=3}
- return base;
+function odds(state,hit=false){
+ if(state.dry===3)return [100,0,0,0];
+ return hit?[28,37,27,8]:[25,40,27,8];
 }
-function strikeSword(s,timed,random){
- const p=odds(s,timed),roll=random*100;
- const outcome=roll<p[0]?0:roll<p[0]+p[1]?1:roll<100-p[3]?2:3;
- const level=outcome===0?Math.max(5,s.level-1):Math.min(10,s.level+[0,0,1,2][outcome]);
- return {outcome,next:{...s,level,best:Math.max(level,s.best),spent:s.spent+1,streak:level>s.level?0:Math.min(3,s.streak+1)}};
+function resolveOutcome(state,hit,random){
+ const rates=odds(state,hit),roll=random*100;
+ const result=roll<rates[0]?0:roll<rates[0]+rates[1]?1:roll<100-rates[3]?2:3;
+ return {result,next:{...state,turns:state.turns-1,greats:state.greats+(result===0?1:0),dry:result===0?0:state.dry+1}};
 }
-const rewards=[
- ['🎁 첫 번째 선물','선물 포장 1회',s=>s.orders>=1],
- ['🧤 산타의 조수','선물 포장 3회',s=>s.orders>=3],
- ['❄️ 눈꽃 타격','눈꽃검 +5 달성',s=>s.best>=5],
- ['🔔 성탄의 종','눈꽃검 +8 달성',s=>s.best>=8],
- ['⚔️ 산타의 눈꽃검','눈꽃검 +10 달성',s=>s.best===10],
- ['🏅 칼퇴한 대장장이','나머지 수집품 5종 획득',s=>s.best===10&&s.orders>=3]
-];
-let state=load(),timingRun=null,message='',zone='forge';
-const labels=['손상','유지','성공','대성공'];
-function update(next){
+let state=load(),timing=null,message='',zone='forge',giftStep=0,giftMessage='';
+const labels=['대성공','유지','실패','파괴'];
+function save(next){
  state=next;
- try{localStorage.setItem(STORAGE,JSON.stringify(state));$('saveNotice').textContent=''}
+ try{localStorage.setItem(STORAGE,JSON.stringify(next));$('saveNotice').textContent=''}
  catch{$('saveNotice').textContent='이 브라우저에서 진행 기록을 저장할 수 없습니다.'}
 }
 function showZone(next){
+ if(timing)return;
  zone=next;
  for(const button of document.querySelectorAll('[data-zone]')){
   const active=button.dataset.zone===zone;
@@ -105,75 +114,96 @@ function showZone(next){
  render();
 }
 function render(){
- const day=eventDay(),unclaimed=day===null?0:Math.max(0,day-START+1-state.orders);
- $('orderStatus').textContent=day===null?'행사가 열리는 기간에 선물을 포장할 수 있어요.':`포장 가능 ${unclaimed}개 · 누적 ${state.orders}개 · 지난 날짜의 선물도 포장 가능`;
- $('orderButton').disabled=!unclaimed||!!timingRun;
- $('swordName').textContent=`+${state.level} ${state.level===10?'산타의 눈꽃검':state.level>=5?'서리 맺힌 눈꽃검':'미완성 눈꽃검'}`;
- $('forgeStatus').textContent=`남은 타격 ${attempts(state)}회 · 최고 +${state.best}강`+(state.level>=5&&state.level<10?` · 비상 강화 ${state.streak}/3`:'');
- $('odds').innerHTML=odds(state).map((p,i)=>`<div>${labels[i]}<strong>${p}%</strong></div>`).join('');
- $('odds').hidden=state.level===10;
- $('strike').disabled=day===null||state.level>=10||attempts(state)===0;
- $('strike').textContent=timingRun?'타격! 금색 구간에서 누르기':state.level===10?'눈꽃검 완성':day===null?'이벤트 기간에 강화 가능':attempts(state)===0?'선물 광장에서 타격 횟수 받기':state.streak===3?'타이밍 강화 · +1 확정':'타이밍 강화 시작';
+ const done=state.greats===60,active=swords[Math.min(5,Math.floor(state.greats/10))];
+ const progress=done?10:state.greats%10;
+ const activeEquip=equipped(state);
+ const giftCredits=Math.max(0,state.clearCredits-state.wrapped);
+ $('orderStatus').textContent=eventOpen()?'본편 계약 성공 1회당 선물 1개 · 포장 가능 '+giftCredits+'개 · 남은 타격 '+state.turns+'/15회':'이벤트가 종료됐습니다. 성탄 도감에서 획득한 검을 장착할 수 있어요.';
+ $('giftScene').dataset.step=String(giftStep);
+ $('giftStatus').textContent=giftMessage;
+ $('orderButton').textContent=giftStep===1?'리본 묶기 · 타격 +5':giftStep===2?'다음 선물 상자 열기':'상자 덮기';
+ $('orderButton').disabled=giftStep!==2&&(!eventOpen()||state.turns>10||giftCredits===0||done);
+ $('swordName').textContent=active[1];
+ const art=$('snowWeaponArt'),src=image(active);
+ if(art.getAttribute('src')!==src)art.src=src;
+ art.alt=active[1];
+ $('snowWeapon').dataset.tier=done?'complete':progress>=5?'frost':'rough';
+ $('forgeStatus').textContent=done?'눈꽃검 6종 수집 완료':'대성공 '+progress+'/10 · 남은 타격 '+state.turns+'회';
+ $('odds').innerHTML=odds(state).map((p,i)=>'<div>'+labels[i]+'<strong>'+p+'%</strong></div>').join('');
+ $('odds').hidden=done;
+ $('forgeDetails').textContent=done?'':state.dry===3?'이번 타격은 대성공 확정':'정확한 타격 시 대성공 +3%p · 대성공 외 결과 3회 연속이면 다음 타격은 대성공 확정';
+ $('strike').disabled=!eventOpen()||done||!state.turns;
+ $('strike').textContent=timing?'타격! 금색 구간에서 누르기':done?'눈꽃검 6종 완성':!eventOpen()?'이벤트 종료':!state.turns?'선물 광장에서 타격 충전':'타이밍 강화 시작';
  $('result').textContent=message;
- $('equip').hidden=state.best<5;
- $('snowWeapon').dataset.tier=state.level>=10?'complete':state.level>=5?'frost':'rough';
- $('snowWeaponArt').alt=$('swordName').textContent;
- const count=rewards.filter(([, ,earned])=>earned(state)).length;
- $('codexTitle').textContent=`성탄 도감 ${count}/${rewards.length}`;
+ $('equip').hidden=true;
+ if(zone!=='codex')return;
+ const count=swords.filter(sword=>unlocked(sword,state)).length;
+ $('codexTitle').textContent='성탄 도감 '+count+'/6';
  const open=$('collection').querySelector('details[open]')?.dataset.reward;
- $('collection').innerHTML=rewards.map(([name,condition,earned],i)=>`<details name="xmas-reward" data-reward="${i}" ${open===String(i)?'open':''}><summary>${earned(state)?'✓ ':''}${name}</summary><p>${condition}</p><small>${earned(state)?'획득 완료':'미획득'}</small></details>`).join('');
- $('equip').textContent=state.equipped?'본편 눈꽃 외형 해제':state.best===10?'본편에 눈꽃검 외형 장착':'본편에 눈꽃 타격 장착';
+ $('collection').innerHTML=swords.map((sword,i)=>{
+  const owned=unlocked(sword,state),selected=activeEquip===sword;
+  return '<details class="snow-card" name="xmas-reward" data-reward="'+sword[0]+'" '+(open===sword[0]?'open':'')+'><summary>'+(owned?'✓ ':'')+sword[1]+'</summary><img src="'+image(sword)+'" alt=""><p>'+sword[6]+'</p><small>'+(owned?'획득 완료':'누적 대성공 '+((i+1)*10)+'회 달성')+'</small>'+(owned?'<button class="secondary" data-equip="'+sword[0]+'">'+(selected?'장착 해제':'본편에 장착')+'</button>':'')+'</details>';
+ }).join('');
 }
-function resolve(timed){
+function strike(hit){
  state=load();
- if(eventDay()===null||attempts(state)<=0||state.level>=10){render();return}
- const before=state.level,beforeGuaranteed=state.streak===3;
- const {outcome,next}=strikeSword(state,timed,Math.random());
- update(next);
- message=(timed?(beforeGuaranteed?'정확한 타격! · ':'정확한 타격! 대성공 +3%p · '):'타이밍 보너스 없음 · ')+`${labels[outcome]} · +${before} → +${state.level}`+
- (state.level===10?' · 산타의 눈꽃검 완성!':state.streak===3?' · 다음 타격 +1강 확정':'');
+ if(!eventOpen()||state.turns===0||state.greats===60){render();return}
+ const before=state.greats;
+ const {result,next}=resolveOutcome(state,hit,Math.random());
+ save(next);
+ message=labels[result]+(result===0?' · 대성공 +1':result===3?' · 검 재제작, 누적 대성공 유지':' · 누적 대성공 유지');
+ if(next.greats>before&&next.greats%10===0)message+=' · '+swords[next.greats/10-1][1]+' 획득!';
  render();
- const image=$('snowWeaponArt');
- image.classList.remove('struck');
- void image.offsetWidth;
- image.classList.add('struck');
+ const img=$('snowWeaponArt');
+ img.classList.remove('struck');
+ void img.offsetWidth;
+ img.classList.add('struck');
 }
 function startTiming(){
- const start=performance.now(),track=$('timing'),mark=track.querySelector('i');
- const point=()=>Math.min(1,(performance.now()-start)/1600);
+ const track=$('timing'),marker=track.querySelector('i'),start=performance.now();
+ const [left,right]=bounds(equipped(state));
+ const position=()=>Math.min(1,(performance.now()-start)/1600);
+ track.style.setProperty('--target-left',left*100+'%');
+ track.style.setProperty('--target-right',(1-right)*100+'%');
  let frame,timer;
- const move=()=>{mark.style.left=point()*100+'%';frame=requestAnimationFrame(move)};
- timingRun=()=>{
-  const position=point();
+ const move=()=>{marker.style.left=position()*100+'%';frame=requestAnimationFrame(move)};
+ timing=()=>{
+  const point=position();
   clearTimeout(timer);cancelAnimationFrame(frame);
-  timingRun=null;track.hidden=true;
-  resolve(position>=.52&&position<=.73);
+  timing=null;track.hidden=true;
+  strike(point>=left&&point<=right);
  };
- mark.style.left='0%';track.hidden=false;render();
- frame=requestAnimationFrame(move);
- timer=setTimeout(()=>timingRun?.(),1600);
+ marker.style.left='0%';track.hidden=false;render();
+ frame=requestAnimationFrame(move);timer=setTimeout(()=>timing?.(),1600);
 }
 $('strike').onclick=()=>{
- if(timingRun){timingRun();return}
+ if(timing){timing();return}
  state=load();
- if(eventDay()===null||attempts(state)<=0||state.level>=10){render();return}
- startTiming();
+ if(eventOpen()&&state.turns&&state.greats<60)startTiming();else render();
 };
 $('orderButton').onclick=()=>{
- if(timingRun)return;
  state=load();
- const day=eventDay();
- if(day!==null&&state.orders<day-START+1)update({...state,orders:state.orders+1});
+ if(giftStep===2){giftStep=0;giftMessage='';render();return}
+ if(!eventOpen()||state.turns>10||state.greats>=60||state.wrapped>=state.clearCredits){render();return}
+ if(giftStep===0){giftStep=1;giftMessage='상자를 덮었어요. 이제 리본을 묶으세요.'}
+ else{
+  save({...state,turns:state.turns+5,wrapped:state.wrapped+1});
+  giftStep=2;
+  giftMessage='포장 완료! 무료 타격 5회 충전';
+ }
  render();
 };
-$('equip').onclick=()=>{
+$('collection').onclick=e=>{
+ const button=e.target.closest('[data-equip]');
+ if(!button)return;
  state=load();
- if(state.best>=5)update({...state,equipped:!state.equipped});
+ const sword=byId(button.dataset.equip);
+ if(sword&&unlocked(sword,state))save({...state,equipped:equipped(state)!==sword,equippedId:sword[0]});
  render();
 };
-for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>{if(!timingRun)showZone(b.dataset.zone)};
-window.addEventListener('storage',e=>{if(e.key===STORAGE&&!timingRun){state=load();render()}});
-if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.6';
+for(const button of document.querySelectorAll('[data-zone]'))button.onclick=()=>showZone(button.dataset.zone);
+window.addEventListener('storage',e=>{if(e.key===STORAGE&&!timing){state=load();render()}});
+if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.7';
 render();
 </script>
 </body>
