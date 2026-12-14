@@ -193,3 +193,45 @@ body.forge-immersive,body.portrait-safe{width:100%;max-width:100vw;overflow-x:hi
 #forgeView #swordArt.v120-art .forge-cutout-frame > img.forge-cutout-img{
  object-fit:contain!important;object-position:center!important;
 }
+
+/* Forge v1.25.0: weapon-bound elemental patterns, fusion and transcendent particles */
+#forgeView #swordStage>.forge-effect-v125{
+ position:absolute!important;inset:auto!important;
+ left:50%!important;top:48%!important;
+ transform:translate(-50%,-50%)!important;
+ width:min(58%,245px)!important;height:86%!important;
+ max-width:calc(100% - 28px)!important;max-height:calc(100% - 12px)!important;
+ z-index:23!important;pointer-events:none!important;
+ overflow:visible!important;opacity:1!important;visibility:visible!important;
+ display:block!important;isolation:isolate!important;
+ filter:drop-shadow(0 0 5px var(--fx-a)) drop-shadow(0 0 7px var(--fx-b));
+}
+#forgeView #swordStage>.forge-effect-v125 svg{
+ display:block!important;width:100%!important;height:100%!important;
+ overflow:visible!important;
+}
+#forgeView #swordStage>.forge-effect-v125 .forge-fx-pattern{
+ animation:forge-fx-shimmer 2.4s ease-in-out infinite alternate;
+}
+#forgeView #swordStage>.forge-effect-v125 .forge-fx-orbit{
+ transform-box:view-box;transform-origin:50% 49%;animation:forge-fx-spin 15s linear infinite;
+}
+#forgeView #swordStage>.forge-effect-v125 .forge-fx-particle{
+ animation:forge-fx-flicker 2.1s ease-in-out infinite alternate;
+}
+#forgeView #swordStage>.forge-effect-v125 .forge-fx-lightning{
+ animation:forge-fx-flash 1.7s steps(2,end) infinite;
+}
+@keyframes forge-fx-shimmer{from{opacity:.61}to{opacity:1}}
+@keyframes forge-fx-spin{to{transform:rotate(360deg)}}
+@keyframes forge-fx-flicker{from{opacity:.2}to{opacity:1}}
+@keyframes forge-fx-flash{0%,80%,100%{opacity:.25}86%,93%{opacity:1}}
+@media(max-width:700px){
+ #forgeView #swordStage>.forge-effect-v125{width:min(58%,215px)!important;height:85%!important}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #forgeView #swordStage>.forge-effect-v125{height:82%!important;width:min(38%,175px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #forgeView #swordStage>.forge-effect-v125 *{animation:none!important}
+}
