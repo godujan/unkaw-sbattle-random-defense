@@ -1,10 +1,10 @@
-/* Forge v1.22 asset renderer: 30 independent RGBA cutouts, SVG fallback until images are installed. */
+/* Forge v1.24 asset renderer: 30 independent RGBA cutouts, SVG fallback until images are installed. */
 (function(){
 'use strict';
 const NAMES=['낡은 단검','쓸만한 단검','무딘 소검','청동 소검','철제 소검','강철 장검','정련 장검','날선 장검','병사의 검','기사의 검','전사의 대검','강철 메이스','왕실 메이스','은빛 세이버','마력이 깃든 검','룬검','고대의 장검','비전검','미스릴 검','정령검','영웅의 검','룬 대검','용사의 검','용비늘검','용혈검','황혼의 마검','신화의 성검','별무리 성검','태고의 신검','창세검'];
 const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const indexOfForm=w=>Math.max(0,Math.min(29,Number(w?.form)||0));
-const srcFor=w=>'./assets/weapons/weapon_'+String(indexOfForm(w)+1).padStart(2,'0')+'.webp';
+const srcFor=w=>'./assets/weapons/weapon_'+String(indexOfForm(w)+1).padStart(2,'0')+'.webp?v=1.24.0';
 function render(w,elements,trans,svgFallback){
  if(!w)return svgFallback;
  const idx=indexOfForm(w),src=srcFor(w);
