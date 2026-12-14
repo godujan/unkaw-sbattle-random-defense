@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--text:#effaff;--muted:#abcad6;--line:#3b6573;--gold:#ffd593;--ice:#a5edff;--panel:#122e3c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#194355,#071720 65%);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100dvh}main{width:min(720px,100% - 28px);margin:auto;padding:14px 0 25px}a{color:var(--ice)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}header a{font-size:13px;text-decoration:none}header small{color:var(--muted)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}header a{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border:1px solid #8fc8d9;border-radius:9px;background:#214859;color:#fff;font-size:14px;font-weight:850;text-decoration:none}header small{color:var(--muted)}
 .map{position:relative;isolation:isolate;overflow:hidden;min-height:245px;padding:18px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 83% 22%,#e9fbff 0 8px,#9cd9f050 9px,transparent 43px),linear-gradient(#132e4b,#467c94 76%,#a8d5da 77%);display:flex;flex-direction:column;justify-content:space-between}
 .map:before,.map:after{content:"";position:absolute;z-index:-1;inset:36% -8% 0;background:#254b64;clip-path:polygon(0 100%,0 67%,14% 25%,29% 68%,51% 4%,67% 66%,81% 25%,100% 72%,100% 100%)}
 .map:after{inset:60% -12% -30%;background:#acdde5;transform:rotate(-4deg);clip-path:ellipse(60% 40% at 55% 52%)}
@@ -23,7 +23,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 </head>
 <body>
 <main>
-<header><a id="returnForge" href="./">← 본편 대장간</a><small>12.14–12.27 · 한국 시간</small></header>
+<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.5">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
 <section class="map" aria-label="크리스마스 마을 지도">
  <div class="snow"></div>
  <div><h1>산타의 눈꽃검</h1><p>눈꽃 대장간에서 산타의 검을 +10강까지 완성하세요.</p></div>
@@ -165,7 +165,7 @@ $('equip').onclick=()=>{
 };
 for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>{if(!timingRun)showZone(b.dataset.zone)};
 window.addEventListener('storage',e=>{if(e.key===STORAGE&&!timingRun){state=load();render()}});
-if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?popup=1';
+if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.5';
 render();
 </script>
 </body>
