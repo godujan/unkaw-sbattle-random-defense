@@ -25,7 +25,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 #collection .snow-card{min-width:0}#collection .snow-card img{width:56px;height:56px;object-fit:contain;vertical-align:middle;float:left;margin:0 4px 3px 0}.snow-card button{width:100%;margin-top:4px;min-height:36px}#forgeDetails{color:var(--muted);font-size:12px}.timing b{left:var(--target-left,52%);right:var(--target-right,27%)}
 .gift-scene{height:110px;display:grid;place-items:end center;padding-bottom:12px;background:radial-gradient(ellipse at bottom,#477c80,transparent 70%);overflow:hidden;margin:8px 0}.gift-box{position:relative;width:86px;height:54px;background:linear-gradient(130deg,#de5757,#9d223e);border:2px solid #ffd2bb;border-radius:4px;box-shadow:0 6px 16px #0006}.gift-box:before{content:"";position:absolute;left:-7px;right:-7px;height:16px;top:-4px;border:2px solid #ffd0aa;border-radius:4px;background:#ea7774;transform-origin:left bottom;transform:rotate(-28deg) translateY(-13px);transition:transform .25s}.gift-scene[data-step="1"] .gift-box:before,.gift-scene[data-step="2"] .gift-box:before{transform:none}.gift-box:after{content:"";position:absolute;height:100%;width:13px;inset:0 auto 0 calc(50% - 6px);background:#ffdc72;opacity:0;transform:scaleY(0);transition:.25s}.gift-scene[data-step="2"] .gift-box:after{opacity:1;transform:scaleY(1)}.gift-box span{position:absolute;top:-34px;left:0;right:0;text-align:center;z-index:1;font-size:23px;opacity:0}.gift-scene[data-step="2"] .gift-box span{opacity:1}.gift-status{min-height:22px;color:var(--gold);font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){.gift-box:before,.gift-box:after{transition:none}}
-</style><script src="assets/snow-swords-2026.js?v=1.40.9"></script><style id="eventOnePage">
+</style><script src="assets/snow-swords-2026.js?v=1.40.10"></script><style id="eventOnePage">
 html,body{height:100%;overflow:hidden}
 main{box-sizing:border-box;height:100dvh;width:min(520px,100%);display:flex;flex-direction:column;padding:6px 8px max(6px,env(safe-area-inset-bottom));gap:5px}
 header{margin:0;flex:none}header a{min-height:35px;padding:4px 8px;font-size:12px}
@@ -49,7 +49,7 @@ header{margin:0;flex:none}header a{min-height:35px;padding:4px 8px;font-size:12p
 </head>
 <body>
 <main>
-<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.9">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
+<header><a id="returnForge" href="./?from=christmas&amp;v=1.40.10">⚒️ 본편으로 돌아가기</a><small>12.14–12.27 · 한국 시간</small></header>
 <section class="map" aria-label="크리스마스 마을 지도">
  <div class="snow"></div>
  <div><h1>산타의 눈꽃검</h1><p>눈꽃검 한 자루마다 대성공 10회를 채워 6종을 모으세요.</p></div>
@@ -225,7 +225,7 @@ $('collection').onclick=e=>{
 for(const button of document.querySelectorAll('[data-zone]'))button.onclick=()=>showZone(button.dataset.zone);
 window.addEventListener('storage',e=>{if(e.key===STORAGE&&!timing){state=load();render()}});
 const navigation=new URLSearchParams(location.search);
-if(navigation.get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.9';
+if(navigation.get('popup')==='1')$('returnForge').href='./?from=christmas&popup=1&v=1.40.10';
 if(navigation.get('embedded')==='1'&&window.parent!==window){
  $('returnForge').textContent='← 이전 화면으로 돌아가기';
  $('returnForge').addEventListener('click',e=>{
