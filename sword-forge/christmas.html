@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2331">
+<title>산타의 눈꽃검 | 검 강화하기</title>
+<style>
+:root{color-scheme:dark;--text:#effaff;--muted:#abcad6;--line:#3b6573;--gold:#ffd593;--ice:#a5edff;--panel:#122e3c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#194355,#071720 65%);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100dvh}main{width:min(720px,100% - 28px);margin:auto;padding:14px 0 25px}a{color:var(--ice)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}header a{font-size:13px;text-decoration:none}header small{color:var(--muted)}
+.map{position:relative;isolation:isolate;overflow:hidden;min-height:245px;padding:18px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 83% 22%,#e9fbff 0 8px,#9cd9f050 9px,transparent 43px),linear-gradient(#132e4b,#467c94 76%,#a8d5da 77%);display:flex;flex-direction:column;justify-content:space-between}
+.map:before,.map:after{content:"";position:absolute;z-index:-1;inset:36% -8% 0;background:#254b64;clip-path:polygon(0 100%,0 67%,14% 25%,29% 68%,51% 4%,67% 66%,81% 25%,100% 72%,100% 100%)}
+.map:after{inset:60% -12% -30%;background:#acdde5;transform:rotate(-4deg);clip-path:ellipse(60% 40% at 55% 52%)}
+.map h1{margin:0;font-size:clamp(25px,6vw,39px);letter-spacing:-.055em;text-shadow:0 2px 9px #061522}.map p{color:#ddf3fc;margin:3px 0;font-size:13px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/53px 67px,radial-gradient(circle,#fff8 1px,transparent 2px) 15px 30px/79px 87px;animation:snow 7s linear infinite}
+@keyframes snow{from{transform:translateY(-67px)}to{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.snow{animation:none}}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:20px}.stops button,.secondary{min-height:44px;border:1px solid #6491a1;border-radius:10px;background:#0d2936;color:var(--text);padding:7px;font-weight:700}.stops button[aria-pressed=true]{background:#d9f6ff;color:#133044;border-color:#e8fdff}.stops span{display:block;font-size:26px}
+.panel{margin-top:10px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}h2{font-size:20px;margin:0 0 7px}p{margin:6px 0 10px}.muted{color:var(--muted);font-size:13px}.primary{border:0;border-radius:10px;background:var(--ice);color:#102f3d;font-weight:900;min-height:45px;width:100%;padding:9px 12px}.swordline{display:flex;align-items:center;gap:10px}.swordline span{font-size:29px;color:var(--ice);text-shadow:0 0 12px #7ae6ff}
+.odds{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0;font-size:12px;text-align:center}.odds div{background:#0c2530;border-radius:7px;padding:5px}.odds strong{display:block;color:var(--ice);font-size:16px}.result{min-height:24px;color:var(--gold);font-weight:700;margin:8px 0 0}.timing{height:18px;border-radius:5px;background:#071a24;position:relative;margin:12px 3px}.timing b{position:absolute;inset:0 27% 0 52%;background:#efbb66}.timing i{position:absolute;left:0;top:-3px;bottom:-3px;width:4px;border-radius:2px;background:white}
+.codex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}details{border:1px solid var(--line);border-radius:9px;padding:8px;background:#0c2633;font-size:13px}details[open]{border-color:var(--ice)}summary{cursor:pointer;font-weight:700;min-height:28px}details p{margin:3px 0}small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header><a id="returnForge" href="./">← 본편 대장간</a><small>12.14–12.27 · 한국 시간</small></header>
+<section class="map" aria-label="크리스마스 마을 지도">
+ <div class="snow"></div>
+ <div><h1>산타의 눈꽃검</h1><p>눈꽃 대장간에서 산타의 검을 +10강까지 완성하세요.</p></div>
+ <nav class="stops" aria-label="이벤트 장소">
+  <button data-zone="orders" aria-pressed="false"><span aria-hidden="true">🎁</span>선물 광장</button>
+  <button data-zone="forge" aria-pressed="true"><span aria-hidden="true">⚒️</span>눈꽃 대장간</button>
+  <button data-zone="codex" aria-pressed="false"><span aria-hidden="true">📖</span>성탄 도감</button>
+ </nav>
+</section>
+<section class="panel" id="orders" hidden>
+ <h2>선물 광장</h2><p id="orderStatus" class="muted"></p>
+ <button id="orderButton" class="primary">선물 포장하기 · 무료 타격 +5</button>
+</section>
+<section class="panel" id="forge">
+ <div class="swordline"><span aria-hidden="true">❄</span><h2 id="swordName"></h2></div>
+ <p id="forgeStatus" class="muted"></p><div id="odds" class="odds"></div>
+ <div id="timing" class="timing" hidden aria-hidden="true"><b></b><i></i></div>
+ <button id="strike" class="primary">눈꽃검 강화</button>
+ <p class="result" id="result" role="status"></p>
+</section>
+<section class="panel" id="codex" hidden>
+ <h2 id="codexTitle">성탄 도감</h2><div class="codex" id="collection"></div>
+ <p><button id="equip" class="secondary" hidden></button></p>
+</section>
+<p id="saveNotice" class="muted" role="status"></p>
+</main>
+<script>
+const STORAGE='forge_christmas_2026';
+const START=14, END=27;
+const $=id=>document.getElementById(id);
+const dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+function eventDay(now=new Date()){
+ const parts=Object.fromEntries(dayFormat.formatToParts(now).map(({type,value})=>[type,value]));
+ return parts.year==='2026'&&parts.month==='12'&&Number(parts.day)>=START&&Number(parts.day)<=END?Number(parts.day):null;
+}
+function load(){
+ let raw={};
+ try{raw=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
+ const count=(key,max)=>Math.max(0,Math.min(max,Math.floor(Number(raw[key])||0)));
+ return {level:count('level',10),best:count('best',10),spent:count('spent',75),orders:count('orders',14),streak:count('streak',3),equipped:raw.equipped===true};
+}
+function attempts(s){return Math.max(0,5+s.orders*5-s.spent)}
+function odds(s,timed=false){
+ if(s.streak===3)return [0,0,100,0];
+ const base=s.level<5?[0,0,78,22]:s.level===5?[0,37,48,15]:[8,29,48,15];
+ if(timed&&s.level>=5){base[2]-=3;base[3]+=3}
+ return base;
+}
+function strikeSword(s,timed,random){
+ const p=odds(s,timed),roll=random*100;
+ const outcome=roll<p[0]?0:roll<p[0]+p[1]?1:roll<100-p[3]?2:3;
+ const level=outcome===0?Math.max(5,s.level-1):Math.min(10,s.level+[0,0,1,2][outcome]);
+ return {outcome,next:{...s,level,best:Math.max(level,s.best),spent:s.spent+1,streak:level>s.level?0:Math.min(3,s.streak+1)}};
+}
+const rewards=[
+ ['🎁 첫 번째 선물','선물 포장 1회',s=>s.orders>=1],
+ ['🧤 산타의 조수','선물 포장 3회',s=>s.orders>=3],
+ ['❄️ 눈꽃 타격','눈꽃검 +5 달성',s=>s.best>=5],
+ ['🔔 성탄의 종','눈꽃검 +8 달성',s=>s.best>=8],
+ ['⚔️ 산타의 눈꽃검','눈꽃검 +10 달성',s=>s.best===10],
+ ['🏅 칼퇴한 대장장이','나머지 수집품 5종 획득',s=>s.best===10&&s.orders>=3]
+];
+let state=load(),timingRun=null,message='',zone='forge';
+const labels=['손상','유지','성공','대성공'];
+function update(next){
+ state=next;
+ try{localStorage.setItem(STORAGE,JSON.stringify(state));$('saveNotice').textContent=''}
+ catch{$('saveNotice').textContent='이 브라우저에서 진행 기록을 저장할 수 없습니다.'}
+}
+function showZone(next){
+ zone=next;
+ for(const button of document.querySelectorAll('[data-zone]')){
+  const active=button.dataset.zone===zone;
+  button.setAttribute('aria-pressed',String(active));
+  $(button.dataset.zone).hidden=!active;
+ }
+ render();
+}
+function render(){
+ const day=eventDay(),unclaimed=day===null?0:Math.max(0,day-START+1-state.orders);
+ $('orderStatus').textContent=day===null?'행사가 열리는 기간에 선물을 포장할 수 있어요.':`포장 가능 ${unclaimed}개 · 누적 ${state.orders}개 · 지난 날짜의 선물도 포장 가능`;
+ $('orderButton').disabled=!unclaimed||!!timingRun;
+ $('swordName').textContent=`+${state.level} ${state.level===10?'산타의 눈꽃검':state.level>=5?'서리 맺힌 눈꽃검':'미완성 눈꽃검'}`;
+ $('forgeStatus').textContent=`남은 타격 ${attempts(state)}회 · 최고 +${state.best}강`+(state.level>=5&&state.level<10?` · 비상 강화 ${state.streak}/3`:'');
+ $('odds').innerHTML=odds(state).map((p,i)=>`<div>${labels[i]}<strong>${p}%</strong></div>`).join('');
+ $('odds').hidden=state.level===10;
+ $('strike').disabled=day===null||state.level>=10||attempts(state)===0;
+ $('strike').textContent=timingRun?'금색 구간에서 타격':state.level===10?'눈꽃검 완성':day===null?'이벤트 기간에 강화 가능':attempts(state)===0?'선물 광장에서 타격 횟수 받기':state.streak===3?'비상 강화 · +1 확정':state.level>=5?'타이밍 강화 시작':'눈꽃검 강화';
+ $('result').textContent=message;
+ $('equip').hidden=state.best<5;
+ const count=rewards.filter(([, ,earned])=>earned(state)).length;
+ $('codexTitle').textContent=`성탄 도감 ${count}/${rewards.length}`;
+ const open=$('collection').querySelector('details[open]')?.dataset.reward;
+ $('collection').innerHTML=rewards.map(([name,condition,earned],i)=>`<details name="xmas-reward" data-reward="${i}" ${open===String(i)?'open':''}><summary>${earned(state)?'✓ ':''}${name}</summary><p>${condition}</p><small>${earned(state)?'획득 완료':'미획득'}</small></details>`).join('');
+ $('equip').textContent=state.equipped?'본편 눈꽃 외형 해제':state.best===10?'본편에 눈꽃검 외형 장착':'본편에 눈꽃 타격 장착';
+}
+function resolve(timed){
+ state=load();
+ if(eventDay()===null||attempts(state)<=0||state.level>=10){render();return}
+ const before=state.level;
+ const {outcome,next}=strikeSword(state,timed,Math.random());
+ update(next);
+ message=(timed?'정확한 타격! 대성공 +3%p · ':'')+`${labels[outcome]} · +${before} → +${state.level}`+
+ (state.level===10?' · 산타의 눈꽃검 완성!':state.streak===3?' · 다음 타격 +1강 확정':'');
+ render();
+}
+function startTiming(){
+ const start=performance.now(),track=$('timing'),mark=track.querySelector('i');
+ const point=()=>Math.min(1,(performance.now()-start)/1600);
+ let frame,timer;
+ const move=()=>{mark.style.left=point()*100+'%';frame=requestAnimationFrame(move)};
+ timingRun=()=>{
+  const position=point();
+  clearTimeout(timer);cancelAnimationFrame(frame);
+  timingRun=null;track.hidden=true;
+  resolve(position>=.52&&position<=.73);
+ };
+ mark.style.left='0%';track.hidden=false;render();
+ frame=requestAnimationFrame(move);
+ timer=setTimeout(()=>timingRun?.(),1600);
+}
+$('strike').onclick=()=>{
+ if(timingRun){timingRun();return}
+ state=load();
+ if(eventDay()===null||attempts(state)<=0||state.level>=10){render();return}
+ if(state.level>=5&&state.streak<3)startTiming();else resolve(false);
+};
+$('orderButton').onclick=()=>{
+ if(timingRun)return;
+ state=load();
+ const day=eventDay();
+ if(day!==null&&state.orders<day-START+1)update({...state,orders:state.orders+1});
+ render();
+};
+$('equip').onclick=()=>{
+ state=load();
+ if(state.best>=5)update({...state,equipped:!state.equipped});
+ render();
+};
+for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>{if(!timingRun)showZone(b.dataset.zone)};
+window.addEventListener('storage',e=>{if(e.key===STORAGE&&!timingRun){state=load();render()}});
+if(new URLSearchParams(location.search).get('popup')==='1')$('returnForge').href='./?popup=1';
+render();
+</script>
+</body>
+</html>
