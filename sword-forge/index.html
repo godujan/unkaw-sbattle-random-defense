@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10111f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>검 강화하기 — 용의 대장간 | FORGE RELEASE 1.40.10</title>
+<meta name="theme-color" content="#10111f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>검 강화하기 — 용의 대장간 | FORGE RELEASE 1.41.0</title>
 <style>
 :root{color-scheme:dark;--bg:#0c0d17;--panel:#181a2c;--panel2:#212339;--line:#37394f;--txt:#faf4e8;--sub:#aaadc5;--gold:#f9c56b;--red:#ff7486;--green:#84e7c0;--blue:#83adff;--violet:#c1a5ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 830px 440px at 50% -190px,#433459aa,transparent),linear-gradient(175deg,#10111e,#0b0c15);color:var(--txt);font:14px/1.5 system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible{outline:2px solid #ffcb84;outline-offset:3px}b,strong{font-weight:850}.wrap{width:min(1400px,calc(100% - 38px));margin:auto}.header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0 15px}.brand{display:flex;align-items:center;gap:13px}.brand-icon{display:grid;place-items:center;width:49px;height:49px;background:#282039;border:1px solid #67536b;border-radius:15px;font-size:25px;box-shadow:inset 0 0 20px #efb9731a}.brand h1{font-size:23px;letter-spacing:-.8px;margin:0;line-height:1.2}.brand small{color:#c5aec8;font-size:10px;letter-spacing:2px}.status{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.status>div{border:1px solid #37384e;border-radius:11px;background:#1c1e31;padding:8px 12px;white-space:nowrap}.status span{font-size:11px;color:var(--sub)}.status strong{font-size:17px;margin-left:6px;font-variant-numeric:tabular-nums}.hearts{letter-spacing:3px;color:var(--red)}.strip{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #292a40;padding:10px 0 17px;color:#b4b4cc;font-size:12px}.strip .actions{display:flex;gap:8px}.subbtn{background:#24263b;color:#c9c9df;border:1px solid #48495d;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}.game{display:grid;grid-template-columns:minmax(270px,325px) minmax(410px,1fr) minmax(285px,335px);gap:14px;align-items:start}.panel{min-width:0;border:1px solid #35374f;border-radius:19px;background:linear-gradient(160deg,#1d1e34,#151727);overflow:hidden;box-shadow:0 18px 38px #0003}.panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 19px 13px}.eyebrow{letter-spacing:1.5px;font-size:10px;color:#c3a4d1;font-weight:850}.panel-header h2{margin:3px 0 0;font-size:19px;letter-spacing:-.5px}.tiny{font-size:11px;color:#9297b4}.tag{border:1px solid #615074;background:#362943;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:850;color:#ecb7e1;white-space:nowrap}.merchant-art{height:224px;position:relative;overflow:hidden;display:grid;place-items:center;border-block:1px solid #383149;background:radial-gradient(ellipse 70% 80% at 50% 45%,#6d375a88,transparent 78%),linear-gradient(180deg,#252038,#100f1e)}.merchant-art:before{content:"";position:absolute;inset:12px 25px;border-radius:50%;border:1px solid #af648a44;box-shadow:0 0 0 20px #de7b4d08,0 0 0 42px #c86c5b0a}.merchant-art svg{width:94%;height:100%;position:relative;z-index:1;filter:drop-shadow(0 10px 14px #0009);animation:levitate 4s ease-in-out infinite}.merchant-name{position:absolute;z-index:2;bottom:10px;left:0;right:0;text-align:center;color:#f2d1b4;font-size:11px;letter-spacing:2px;font-weight:900;text-shadow:0 2px 5px #000}.demand{padding:18px 18px 0}.demand-label{font-size:11px;color:var(--sub);letter-spacing:.5px}.demand-value{font-size:34px;font-weight:950;line-height:1.23;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-1px}.demand-value small{font-size:14px;margin-left:3px;color:#dbc398}.demand-progress{height:11px;overflow:hidden;border-radius:20px;background:#0c1020;border:1px solid #3b4057;margin-top:11px}.demand-progress>div{height:100%;width:0;background:linear-gradient(90deg,#ae7cf2,#ffce81);transition:width .25s}.demand-foot{display:flex;align-items:center;justify-content:space-between;color:#b5b5ce;font-size:11px;margin-top:7px;gap:10px}.merchant-speech{margin:15px 18px 14px;padding:13px;background:#272239;border:1px solid #56405b;border-radius:13px;color:#e8d9e2;font-size:12px;min-height:67px}.merchant-speech b{color:#ffce8b}.mainbtn{width:100%;border:0;background:linear-gradient(#ffda91,#e89d4e);border-radius:12px;padding:14px;font-weight:950;font-size:16px;color:#33211f;box-shadow:0 4px 0 #8e5b31,0 14px 24px #ffb3551a}.mainbtn:hover:not(:disabled){filter:brightness(1.06)}.mainbtn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #8e5b31}.merchant-actions{padding:0 18px 20px}.merchant-actions .mainbtn{margin-bottom:12px}.ghostbtn{border:1px solid #505068;color:#d2cfe0;background:#232338;border-radius:10px;padding:10px;font-weight:800}.ghostbtn:hover:not(:disabled){background:#30304a}.merchant-actions .ghostbtn{width:100%;font-size:12px}.round-note{padding:10px 18px 18px;color:#a6a5bb;font-size:11px;border-top:1px solid #303247}.round-note strong{color:#f4e2c3}.forge{border-color:#55405a;background:linear-gradient(175deg,#27243a,#19182c 65%,#161725)}.forge-head{padding-bottom:9px}.sword-stage{height:295px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 51%,#62437444 0%,#27203970 39%,transparent 64%)}.sword-stage:before{content:"";position:absolute;width:240px;height:240px;top:17px;border:1px solid #a27cae3b;border-radius:50%;box-shadow:0 0 0 24px #ac8aba08,0 0 0 51px #c69eec08,inset 0 0 40px #ffbd6630}.sword-stage:after{content:"✦     ·       ✧       ·    ✦";position:absolute;top:37px;font-size:18px;letter-spacing:5px;color:#d5b0e980;pointer-events:none}.sword-svg{height:274px;width:230px;filter:drop-shadow(0 0 20px var(--glow,#93aaff55));animation:levitate 3.3s ease-in-out infinite;z-index:1;position:relative;transition:filter .2s}.sword-svg svg{width:100%;height:100%;overflow:visible}.sword-svg.hit{animation:forge-hit .38s}.sword-stage.flaring{animation:flash .42s}.sword-caption{text-align:center;padding:0 16px 15px}.sword-caption strong{font-size:23px;letter-spacing:-.6px}.sword-caption small{display:block;margin-top:3px;color:#aeacc7;font-size:11px}.sword-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:11px 16px;border-block:1px solid #3c344b;background:#171727a9}.sword-info>div{text-align:center;border-right:1px solid #3e3b52}.sword-info>div:last-child{border:0}.sword-info span{display:block;color:#a5a5c1;font-size:10px}.sword-info b{display:block;font-size:17px;margin-top:3px;font-variant-numeric:tabular-nums}.chances{padding:14px 16px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:850}.section-head small{font-size:10px;color:#9ca1b7;font-weight:600}.chance-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:9px}.chance{border:1px solid #454057;border-radius:9px;padding:9px 2px;background:#262439;text-align:center}.chance b{font-size:10px;display:block;white-space:nowrap}.chance strong{font-size:15px;display:block;font-variant-numeric:tabular-nums}.chance.destroy strong{color:#fb7585}.chance.damage strong{color:#ffb081}.chance.hold strong{color:#a7a9ba}.chance.success strong{color:#8de0bf}.chance.great strong{color:#e9bdff}.forge-actions{padding:14px 16px 16px}.forge-actions .mainbtn{font-size:20px;padding:16px}.cost{font-size:12px;opacity:.73;font-weight:750}.mini-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.mini-actions button{font-size:12px;padding:10px 4px}.track{padding:12px 14px;background:#202039;border:1px solid #4f4260;border-radius:11px;margin-top:12px}.trackline{display:flex;justify-content:space-between;gap:7px;font-weight:850;font-size:12px}.trackline span{color:#c8bad4}.trackline strong{color:#ffdb98}.progress{height:7px;background:#101324;border-radius:99px;margin-top:9px;overflow:hidden}.progress>div{width:0;height:100%;background:linear-gradient(90deg,#c77ff7,#ffbf70);transition:width .2s}.fever{background:linear-gradient(110deg,#59293e,#33243e);border-color:#aa526f;box-shadow:inset 0 0 12px #ff785622}.fever .progress>div{background:linear-gradient(90deg,#ff8394,#ffe786)}.result{margin-top:10px;min-height:40px;border-radius:10px;border:1px solid #403950;background:#171727;display:flex;align-items:center;justify-content:center;padding:8px 9px;color:#bdb1cb;font-size:12px;text-align:center}.result.success{color:#98ebce;border-color:#477e6c}.result.great{color:#e5b9ff;border-color:#9d67b6}.result.destroy{color:#ff99a3;border-color:#824659}.result.damage{color:#ffc0a3;border-color:#8c6658}.rightbody{padding:0 17px 17px}.turns{padding:13px;border:1px solid #44455f;background:#24253c;border-radius:12px;margin-bottom:14px}.turns b{font-size:17px;color:#f7d38b}.turns>div:first-child{display:flex;justify-content:space-between;align-items:center}.inventory{display:flex;flex-direction:column;gap:8px;margin:9px 0 10px;min-height:80px}.weapon{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:#24253a;color:var(--txt);border:1px solid #48465f;border-radius:11px;padding:10px}.weapon.selected{background:#35304b;border:1px solid #e2af77;box-shadow:inset 0 0 0 1px #8b6b6a}.weapon .wicon{font-size:23px;width:35px;height:35px;display:grid;place-items:center;background:#161729;border-radius:8px}.weapon .wdetail{flex:1;min-width:0}.weapon b{display:block;font-size:12px}.weapon small{display:block;color:#b7b3ce;font-size:10px}.weapon .wprice{font-size:13px;color:#f8d593;font-weight:850;white-space:nowrap}.empty{border:1px dashed #51465f;padding:17px;text-align:center;border-radius:12px;color:#aca5b9;font-size:12px}.inventory-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 16px}.inventory-actions button{font-size:11px;padding:10px 3px}.artifact-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;max-height:154px;overflow:auto}.artifact-pill{font-size:11px;border:1px solid #6b506c;border-radius:99px;background:#32273e;color:#efccea;padding:5px 8px}.artifact-empty{font-size:11px;color:#9999b2;background:#24243a;border-radius:10px;padding:13px;width:100%}.log{margin-top:17px}.loglines{margin-top:9px;max-height:196px;min-height:132px;overflow-y:auto;background:#131526;border-radius:11px;padding:8px 11px;border:1px solid #303247}.loglines>div{border-bottom:1px solid #272839;padding:6px 0;color:#bcb4c8;font-size:11px;line-height:1.45}.loglines>div:first-child{color:#ffe0a8}.loglines>div:last-child{border:0}.footer{font-size:11px;color:#717590;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px auto 28px}.overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#04040bdc;padding:18px;backdrop-filter:blur(8px)}.overlay[hidden]{display:none}.modal{width:min(660px,100%);max-height:min(87vh,850px);overflow:auto;border:1px solid #8a628b;border-radius:20px;padding:25px;background:radial-gradient(ellipse at top,#362c4d 0,#1b1b2d 65%);box-shadow:0 30px 120px #000b}.modal .emblem{font-size:41px;text-align:center}.modal h2{font-size:26px;text-align:center;letter-spacing:-.8px;margin:5px 0 7px}.modal p{color:#c6bdd0;font-size:13px;text-align:center;margin:8px 0 17px;line-height:1.65}.modal .subhead{font-size:11px;letter-spacing:1.5px;text-align:center;color:#e3b9a5;font-weight:800}.modal .bigstat{text-align:center;color:var(--gold);font-size:25px;font-weight:950}.relic-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.relic-card{background:#242338;border:1px solid #514760;border-radius:12px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:200px}.relic-card .emoji{font-size:33px}.relic-card h3{font-size:14px;line-height:1.35;margin:9px 0 7px;word-break:keep-all}.relic-card .effect{font-size:11px;color:#c6bcd2;line-height:1.6;flex:1;word-break:keep-all}.relic-card button{width:100%;border:1px solid #bb9164;background:#70513c;color:#ffe9ba;border-radius:9px;padding:9px 2px;font-size:12px;font-weight:850;margin-top:12px}.relic-card button:disabled{opacity:.4}.modal-actions{display:flex;gap:8px;margin-top:18px;justify-content:center}.modal-actions button{flex:1;max-width:300px}.modal .mainbtn{max-width:330px}.modal-note{font-size:11px;color:#a9a1b5;text-align:center;margin-top:12px}.info-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:12px 0 18px}.info-tiles>div{background:#242439;border:1px solid #474059;padding:12px;border-radius:11px;font-size:12px;color:#e9d5d8}.codex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:56vh;overflow:auto;margin-top:14px}.codex-item{background:#27283d;border:1px solid #4b455e;padding:9px 11px;border-radius:10px}.codex-item b{font-size:12px;display:block}.codex-item small{font-size:10px;color:#c9bdd0;display:block;margin-top:3px}.codex-item.owned{border-color:#b99771;background:#3b3141}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;background:#35283e;border:1px solid #bd8e9d;border-radius:12px;padding:11px 16px;color:#f7e2ec;box-shadow:0 9px 40px #000b;font-weight:850;font-size:12px;pointer-events:none;text-align:center;max-width:90vw;animation:toast 2.5s both}.spark{position:absolute;z-index:4;pointer-events:none;font-size:16px;animation:spark .72s ease-out forwards;top:47%;left:50%;filter:drop-shadow(0 0 8px #ffc987)}
@@ -672,7 +672,7 @@ body.forge-immersive.forge-handheld #forgeView .game,body.forge-immersive.forge-
  <button class="mainbtn" id="scaleStrikeBtn" type="button">타격 · 대성공 최대 +3%p</button>
 </dialog><dialog id="dragonDialog" style="border:1px solid #af7442;border-radius:12px;background:#21191a;color:#f8e8d6;width:min(92vw,410px);max-height:85dvh;overflow:auto;padding:12px"><div></div></dialog><div id="forgeView" class="app-view" hidden><header class="wrap header"><div class="brand"><div class="brand-icon">⚒️</div><div><h1>검 강화하기 <span style="font-size:10px;color:#f3c37a">FORGE 1.40.10</span></h1><small>DRAGON TRIBUTE · THE FORGE</small></div></div><div class="status"><div><span>계약</span> <strong id="roundText">1 / 30</strong></div><div><span>목숨</span> <strong class="hearts" id="hearts">❤️❤️❤️</strong></div><div><span>금화</span> <strong id="gold">650 G</strong></div></div></header>
 <nav class="compact-top" aria-label="게임 주 메뉴">
-  <div class="compact-brand"><span>⚒️</span><div><strong>검 강화하기</strong><small>FORGE 1.40.10 · 대장간</small></div></div>
+  <div class="compact-brand"><span>⚒️</span><div><strong>검 강화하기</strong><small>FORGE 1.41.0 · 대장간</small></div></div>
   <div class="compact-top-actions"><a class="compact-action christmas-nav" data-christmas-entry href="christmas.html?v=1.40.10" aria-label="크리스마스 이벤트 입장">🎄 이벤트</a><button class="compact-action tribute" id="quickTributeBtn" aria-label="용의 납품 제단 열기">🐉 납품</button><button class="compact-action immersive" id="fullscreenBtn" aria-label="전체화면 전환" aria-pressed="false">⛶ 전체화면</button></div>
 </nav>
 <div class="compact-tools" aria-label="게임 보조 메뉴">
@@ -696,7 +696,7 @@ body.forge-immersive.forge-handheld #forgeView .game,body.forge-immersive.forge-
  
  <div id="stageHammer" aria-hidden="true"><div id="stageHammerArt"></div></div><span id="stageHammerLevel"></span><div class="strike-hint" id="strikeHint">검을 올리고 망치로 두드리세요</div>
  <div class="impact-text" id="impactText" aria-live="polite"></div>
- </div><div class="sword-caption"><strong id="swordName">+0 낡은 철검</strong><small id="swordSubtitle">한 번의 타격, 다섯 가지 운명</small><small id="snowOptionBadge" hidden></small></div><div class="sword-identity" id="swordIdentity" hidden aria-label="선택 검 성장 현황"><div class="sword-identity-head"><span id="swordIdentityTitle">검 정보</span><span id="swordIdentityTier">일반</span></div><div class="sword-identity-track" id="swordIdentityTrack" role="progressbar" aria-label="검 외형 진화 진행도" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1"><span id="swordIdentityBar"></span></div><div class="sword-identity-foot"><span id="swordIdentityStep">외형 진화 01 / 30</span><span id="swordIdentityNext">다음 강화 단계</span></div></div><div class="sword-info" id="swordQuickSelect" aria-label="현재 검 선택하기"><button type="button" class="sword-pick" aria-label="현재 강화. 검 보관함에서 검 선택"><span>현재 강화 ↗</span><b id="levelLabel">+0</b></button><button type="button" class="sword-pick" aria-label="검 판매 가치. 검 보관함에서 검 선택"><span>검 판매 가치 ↗</span><b id="valueLabel" style="color:#ffcf85">120 G</b></button><button type="button" class="sword-pick" aria-label="보유 검. 검 보관함에서 검 선택"><span>보유 검 ↗</span><b id="durabilityLabel">3자루</b></button></div><button type="button" class="ghostbtn" id="dragonRoundBadge" data-boss-reopen hidden></button><button class="ghostbtn" id="dragonScaleBtn" data-dragon-scale hidden></button><div class="inline-chances" aria-label="현재 검 강화 결과 확률"><div class="inline-chance-caption"><span>🎲 강화 결과 확률</span><small>현재 검 기준 · 유물/피버 반영</small></div><div class="inline-chance-grid"><div class="inline-chance destroy"><span>💀 파괴</span><strong id="inlineP0">—</strong></div><div class="inline-chance damage"><span>💔 손상</span><strong id="inlineP1">—</strong></div><div class="inline-chance hold"><span>🔩 유지</span><strong id="inlineP2">—</strong></div><div class="inline-chance success"><span>✨ 성공</span><strong id="inlineP3">—</strong></div><div class="inline-chance great"><span>🌟 대성공</span><strong id="inlineP4">—</strong></div></div></div><div class="chances"><div class="section-head"><span>강화 결과 확률</span><small>강화도·유물에 따라 변동</small></div><div class="chance-grid"><div class="chance destroy"><b>💀 파괴</b><strong id="p0">4%</strong></div><div class="chance damage"><b>💔 손상</b><strong id="p1">12%</strong></div><div class="chance hold"><b>🔩 유지</b><strong id="p2">21%</strong></div><div class="chance success"><b>✨ 성공</b><strong id="p3">53%</strong></div><div class="chance great"><b>🌟 대성공</b><strong id="p4">10%</strong></div></div></div><div class="forge-actions"><button class="mainbtn" id="forgeBtn">⚒️ 망치 내려치기 <span class="cost" id="forgeCost">무료 강화</span></button><div class="mini-actions"><button class="ghostbtn" id="repairBtn" hidden>🧰 검 수리</button><button class="ghostbtn portal-btn" id="tributeNavBtn2">🐉 납품 화면 →</button><button class="ghostbtn" id="buySwordBtn">🏪 3라운드마다 검 상점</button></div><div class="track" id="feverBox"><div class="trackline"><span id="feverName">🔥 피버까지 파괴 없는 강화</span><strong id="feverLabel">0 / 10</strong></div><div class="progress"><div id="feverBar"></div></div><small class="phoenix-counter" id="phoenixCounter" hidden></small></div><div class="result" id="result">대장장이의 첫 망치질을 기다립니다.</div></div></section>
+ </div><div class="sword-caption"><strong id="swordName">+0 낡은 철검</strong><small id="swordSubtitle">한 번의 타격, 다섯 가지 운명</small><small id="snowOptionBadge" hidden></small></div><div class="sword-identity" id="swordIdentity" hidden aria-label="선택 검 성장 현황"><div class="sword-identity-head"><span id="swordIdentityTitle">검 정보</span><span id="swordIdentityTier">일반</span></div><div class="sword-identity-track" id="swordIdentityTrack" role="progressbar" aria-label="검 외형 진화 진행도" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1"><span id="swordIdentityBar"></span></div><div class="sword-identity-foot"><span id="swordIdentityStep">외형 진화 01 / 30</span><span id="swordIdentityNext">다음 강화 단계</span></div></div><div class="sword-info" id="swordQuickSelect" aria-label="현재 검 선택하기"><button type="button" class="sword-pick" aria-label="현재 강화. 검 보관함에서 검 선택"><span>현재 강화 ↗</span><b id="levelLabel">+0</b></button><button type="button" class="sword-pick" aria-label="검 판매 가치. 검 보관함에서 검 선택"><span>검 판매 가치 ↗</span><b id="valueLabel" style="color:#ffcf85">120 G</b></button><button type="button" class="sword-pick" aria-label="보유 검. 검 보관함에서 검 선택"><span>보유 검 ↗</span><b id="durabilityLabel">3자루</b></button></div><button type="button" class="ghostbtn" id="dragonRoundBadge" data-boss-reopen hidden></button><button class="ghostbtn" id="dragonScaleBtn" data-dragon-scale hidden></button><div class="inline-chances" aria-label="현재 검 강화 결과 확률"><div class="inline-chance-caption"><span>🎲 강화 결과 확률</span><small>현재 검 기준 · 유물/피버 반영</small></div><div class="inline-chance-grid"><div class="inline-chance destroy"><span>💀 파괴</span><strong id="inlineP0">—</strong></div><div class="inline-chance damage"><span>💔 손상</span><strong id="inlineP1">—</strong></div><div class="inline-chance hold"><span>🔩 유지</span><strong id="inlineP2">—</strong></div><div class="inline-chance success"><span>✨ 성공</span><strong id="inlineP3">—</strong></div><div class="inline-chance great"><span>🌟 대성공</span><strong id="inlineP4">—</strong></div></div></div><div class="chances"><div class="section-head"><span>강화 결과 확률</span><small>강화도·유물에 따라 변동</small></div><div class="chance-grid"><div class="chance destroy"><b>💀 파괴</b><strong id="p0">4%</strong></div><div class="chance damage"><b>💔 손상</b><strong id="p1">12%</strong></div><div class="chance hold"><b>🔩 유지</b><strong id="p2">21%</strong></div><div class="chance success"><b>✨ 성공</b><strong id="p3">53%</strong></div><div class="chance great"><b>🌟 대성공</b><strong id="p4">10%</strong></div></div></div><div class="forge-actions"><button class="mainbtn" id="forgeBtn">⚒️ 망치 내려치기 <span class="cost" id="forgeCost">무료 강화</span></button><div class="mini-actions"><button class="ghostbtn" id="mineEntry" type="button">⛏ 폐광 원정</button><button class="ghostbtn" id="repairBtn" hidden>🧰 검 수리</button><button class="ghostbtn portal-btn" id="tributeNavBtn2">🐉 납품 화면 →</button><button class="ghostbtn" id="buySwordBtn">🏪 3라운드마다 검 상점</button></div><div class="track" id="feverBox"><div class="trackline"><span id="feverName">🔥 피버까지 파괴 없는 강화</span><strong id="feverLabel">0 / 10</strong></div><div class="progress"><div id="feverBar"></div></div><small class="phoenix-counter" id="phoenixCounter" hidden></small></div><div class="result" id="result">대장장이의 첫 망치질을 기다립니다.</div></div></section>
  <aside class="panel right" aria-label="검 보관함과 유물"><div class="panel-header"><div><div class="eyebrow">ARSENAL & RELICS</div><h2>🎒 검 보관함</h2></div><span class="tag" id="inventoryCount">1자루</span></div><div class="rightbody"><div class="turns"><div><span>⚒️ 강화 횟수</span><b id="turnText">무제한</b></div><div class="progress" hidden><div id="turnBar"></div></div><small class="tiny" id="turnHelp">강화는 무료 · 검은 모든 라운드에 걸쳐 보관됩니다.</small></div><div class="inventory" id="inventory"></div><div class="inventory-actions"><button class="ghostbtn" id="selectBestBtn">🏆 최고가 검 선택</button><button class="ghostbtn" id="buySwordBtn2">🏪 검 상점</button></div><div class="owned-area"><div class="section-head"><span>🔮 보유 유물 (최대 10개)</span><small id="relicCount">0 / 50</small></div><div class="artifact-list" id="ownedRelics"><div class="artifact-empty">계약 완료 후 유물 상점이 열립니다.</div></div></div><div class="log"><div class="section-head"><span>📖 대장간 기록</span><small>최근 100건</small></div><div class="loglines" id="logList"></div></div></div></aside>
 </main><footer class="wrap footer"><span>검 강화하기 · FORGE 1.40.10 · 저장은 현재 브라우저에 자동으로 기록됩니다.</span><span>단축키 Space: 망치 / Enter: 종 울리기 · 기기 저장 · 온라인 랭킹</span></footer>
 </div>
@@ -824,6 +824,38 @@ body.forge-immersive.forge-handheld #forgeView .game,body.forge-immersive.forge-
 </style>
 <script src="./sword-concepts-v118.js?v=1.18.0"></script>
 <script src="./sword-identity-ui.js?v=1.22.0"></script>
+<style>
+#mineDialog{color:#f4e2ca;background:#13181b;border:1px solid #916344;border-radius:16px;padding:16px;width:min(480px,calc(100% - 20px));max-height:calc(100dvh - 20px);box-shadow:0 18px 80px #000}
+#mineDialog::backdrop{background:#08090de8}
+#mineDialog header,#mineDialog footer,#mineDialog .mine-row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#mineDialog h2{margin:0;color:#ffcc91;font-size:21px}
+#mineDialog p{margin:7px 0;font-size:13px}
+#mineDialog button{cursor:pointer;border:1px solid #8a6042;border-radius:8px;background:#292422;color:#fff1dd;padding:9px 11px;font-weight:700;min-height:40px}
+#mineDialog button:disabled{opacity:.48;cursor:default}
+#mineDialog footer button{flex:1}
+#mineDialog progress{width:100%;height:9px;display:block;accent-color:#d77e55;margin:4px 0 8px}
+#mineDialog #mineHp{accent-color:#62b68f}
+#mineCanvas{display:block;width:100%;height:auto;background:#171b22;border-radius:10px}
+#mineNotice{color:#f6c08e;min-height:34px}
+#mineHistory{max-height:135px;overflow:auto;color:#d7b99a;margin-top:8px}
+#mineEntry{min-height:30px;white-space:nowrap}
+</style>
+<dialog id="mineDialog" aria-labelledby="mineTitle">
+ <header><h2 id="mineTitle">폐광 원정</h2><button id="mineClose">대장간 복귀</button></header>
+ <p id="mineWeapon"></p>
+ <div class="mine-row"><span id="mineEnemy"></span><span id="mineTime"></span></div>
+ <progress id="mineEnemyHp" aria-label="몬스터 체력" max="100" value="100"></progress>
+ <canvas id="mineCanvas" width="560" height="225" aria-hidden="true"></canvas>
+ <p id="mineNotice" aria-live="polite"></p>
+ <div class="mine-row"><span>내 체력</span><span id="mineHealth"></span></div>
+ <progress id="mineHp" aria-label="내 체력" max="100" value="100"></progress>
+ <footer>
+  <button id="mineStart">원정 시작</button>
+  <button id="mineDodge" title="키보드 Q">회피 · Q</button>
+  <button id="mineSkill" title="키보드 E">검 기술 · E</button>
+ </footer>
+ <details id="mineHistory"><summary>원정 도감</summary><div id="mineRecords"></div></details>
+</dialog>
 <script>
 (()=>{'use strict';
 const KEY='dragon_sword_forge_edition_v15';
@@ -1462,7 +1494,8 @@ function resolveForge(w,timed){
  s.outcomeType=['destroy','damage','','success','great'][o];let msg=protection.notice?' '+protection.notice:'';
  if(o===0){
   s.stats.broken++;w.streak=0;w.fever=0;
-  const val=swordVal(w);s.swords=s.swords.filter(x=>x.id!==w.id);s.selected=null;
+  archiveMineSword(w);
+ const val=swordVal(w);s.swords=s.swords.filter(x=>x.id!==w.id);s.selected=null;
   if(has('breakgold'))awardForgeGold(80);
   if(has('salvage')&&Math.random()<.35){makeSword();msg=' 잔해에서 새 검을 회수했습니다!'}
   s.outcome=`💀 검이 산산조각 났습니다!${msg}`;
@@ -1894,6 +1927,325 @@ $('inventory').addEventListener('click',e=>{const btn=e.target.closest('[data-se
 $('tributeNavBtn').onclick=()=>view('tribute');$('tributeNavBtn2').onclick=()=>view('tribute');$('backFromTribute').onclick=()=>view('forge');$('backFromTribute2').onclick=()=>view('forge');$('shopNavBtn').onclick=()=>showMarketPreview();$('rankNavBtn').onclick=openRanking;$('rankSeasonTab').onclick=()=>{rankScope='season';lastRankRows=[];showRankRows();loadRanking()};$('rankAlltimeTab').onclick=()=>{rankScope='alltime';lastRankRows=[];showRankRows();loadRanking()};$('rankBackBtn').onclick=()=>{if(s.phase==='shop')showShop(0,0);else if(s.phase==='market')showMarketPreview();else if(['milestone','dead','failed'].includes(s.phase))showOutcome(s.phase);else view('forge')};$('rankSwordTab').onclick=()=>{rankCategory='sword';loadRanking()};$('rankRoundTab').onclick=()=>{rankCategory='round';loadRanking()};$('rankRefreshBtn').onclick=loadRanking;$('rankSubmitBtn').onclick=submitRanking;$('tributeInventory').addEventListener('click',e=>{const b=e.target.closest('[data-altar-id]');if(b&&s.phase==='play'){s.selected=Number(b.dataset.altarId);pledge()}});$('rulesBtn').onclick=showRules;$('catalogBtn').onclick=showCatalog;$('resetBtn').onclick=()=>{if(confirm('현재 도전 기록을 모두 삭제하고 새 게임을 시작할까요?'))fresh()};
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close')){if(s.phase==='shop'||s.phase==='dead'||s.phase==='failed'||s.phase==='milestone')return;view(returnView)}else if(b.hasAttribute('data-buy'))buyRelic(b.dataset.buy);else if(b.hasAttribute('data-trade'))buyRelic(b.dataset.trade,'sword');else if(b.hasAttribute('data-buy-sword')){buySword();showMarketPreview()}else if(b.hasAttribute('data-market-back'))view('forge');else if(b.hasAttribute('data-next'))afterRelic();else if(b.hasAttribute('data-market-next'))nextRound();else if(b.hasAttribute('data-endless'))enterEndless();else if(b.hasAttribute('data-open-ranking'))openRanking();else if(b.hasAttribute('data-fail-next'))advanceFailedRound();else if(b.hasAttribute('data-new'))fresh()});
 window.addEventListener('keydown',e=>{if($('forgeView').hidden||scaleTiming||$('dragonDialog').open)return;if((e.code==='Space'||e.key===' ')&&!e.repeat&&!['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();forge()}if(e.key==='Enter'&&!e.repeat&&!['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement.tagName))deliver()});
+const mineEnemies = [
+ {name:'갱도 박쥐', hp:96, damage:12, delay:4100, windup:1100, attack:'급강하', color:'#9a82ac'},
+ {name:'광맥 정령', hp:150, damage:17, delay:4350, windup:1350, attack:'수정 파동', color:'#62b9b3'},
+ {name:'광산 골렘', hp:345, damage:27, delay:4600, windup:1900, attack:'내려찍기', color:'#e1995e'}
+];
+const mineTitle = '폐광의 심장을 가른';
+const mineLimit = 60000;
+let mineRun = null;
+let mineFrame = 0;
+const mineDialog = $('mineDialog');
+const mineCanvas = $('mineCanvas');
+const mineContext = mineCanvas.getContext('2d');
+const mineEntry = $('mineEntry');
+
+function mineSet(id, value) {
+ const node = $(id);
+ if (node.textContent !== value) node.textContent = value;
+}
+
+function mineRecords() {
+ const records = $('mineRecords');
+ records.replaceChildren();
+ const entries = [
+  ...s.swords.filter(w => w.mineRecord).map(w => ({...w.mineRecord, name:weaponTitle(w), lv:w.lv})),
+  ...(Array.isArray(s.mineArchive) ? s.mineArchive : [])
+ ];
+ for (const entry of entries) {
+  const row = document.createElement('p');
+  row.textContent = `+${entry.lv} ${entry.name} · ${mineTitle} · ${entry.wins}회 · 최고 ${(entry.best / 1000).toFixed(1)}초${entry.broken ? ' · 파괴됨' : ''}`;
+  records.append(row);
+ }
+ if (!entries.length) records.textContent = '광산 골렘을 토벌하면 검의 기록이 남습니다.';
+}
+
+function openMine() {
+ if (mineDialog.open || scaleTiming || $('dragonDialog').open) return;
+ const w = selected();
+ mineRun = null;
+ mineSet('mineWeapon', w ? `+${w.lv} ${weaponTitle(w)}${w.mineRecord ? ' · ' + mineTitle : ''}` : '대장간에서 검을 선택하세요.');
+ mineSet('mineEnemy', '갱도 박쥐 → 광맥 정령 → 광산 골렘');
+ mineSet('mineTime', '60초 제한');
+ mineSet('mineHealth', '100 / 100');
+ mineSet('mineNotice', '평타는 자동입니다. 공격 예고에 맞춰 회피하고 검 기술로 반격하세요.');
+ $('mineEnemyHp').value = 100;
+ $('mineHp').value = 100;
+ $('mineStart').textContent = '원정 시작';
+ $('mineStart').disabled = !w || s.phase !== 'play';
+ $('mineStart').hidden = false;
+ $('mineDodge').disabled = $('mineSkill').disabled = true;
+ $('mineHistory').open = false;
+ mineRecords();
+ mineDraw(0);
+ mineDialog.showModal();
+}
+
+function beginMine() {
+ const w = selected();
+ if (!w || s.phase !== 'play' || scaleTiming || !mineDialog.open || mineRun?.active) return;
+ const now = performance.now();
+ const elements = visibleElements(w).map(el => el.id);
+ mineRun = {
+  sword:w, active:true, start:now, stage:0, hp:100, enemyHp:mineEnemies[0].hp,
+  nextStrike:now + 900, nextEnemy:now + mineEnemies[0].delay, enter:now,
+  dodgeAt:0, dodgeUntil:0, skillAt:0, counterUntil:0, burnTicks:0, burnAt:0,
+  power:10 + Math.min(32, Math.max(0,w.lv)) * 1.25,
+  fire:elements.includes('fire') || elements.includes('flame'),
+  water:elements.includes('water'), color:elementInfo(w)?.color || '#ffd8a1',
+  weaponImage:$('forgeWeaponHeroV123'), message:'갱도 박쥐가 나타났습니다.', hitUntil:0, skillUntil:0, playerHit:0
+ };
+ $('mineStart').hidden = true;
+ $('mineHistory').open = false;
+ mineTick(now);
+}
+
+function mineFinish(win, now, reason) {
+ const run = mineRun;
+ run.active = false;
+ if (win) {
+  const sword = run.sword;
+  const elapsed = Math.ceil(now - run.start);
+  const first = !s.stats.mineFirstClear;
+  const record = sword.mineRecord || {wins:0,best:elapsed};
+  sword.mineRecord = {wins:record.wins+1,best:Math.min(elapsed,record.best)};
+  s.stats.mineFirstClear = true;
+  const reward = first ? 250 : 0;
+  s.gold += reward;
+  say(`⛏ +${sword.lv} ${weaponTitle(sword)} · 폐광 토벌 · ${mineTitle}${reward ? ' · +250G' : ''}`);
+  render();
+  mineSet('mineWeapon', `+${sword.lv} ${weaponTitle(sword)} · ${mineTitle}`);
+  reason = '토벌 성공! 검에 칭호를 새겼습니다.' + (reward ? ' 첫 토벌 250G 획득.' : '');
+  mineRecords();
+ }
+ mineSet('mineNotice', reason);
+ $('mineStart').hidden = false;
+ $('mineStart').textContent = '다시 도전';
+ $('mineDodge').disabled = $('mineSkill').disabled = true;
+}
+
+function mineDamage(amount, now) {
+ const run = mineRun;
+ run.enemyHp = Math.max(0, run.enemyHp - Math.round(amount));
+ run.hitUntil = now + 155;
+ if (run.enemyHp > 0) return;
+ if (run.stage === mineEnemies.length - 1) {
+  $('mineEnemyHp').value = 0;
+  mineFinish(true, now);
+  return;
+ }
+ const next = mineEnemies[++run.stage];
+ Object.assign(run, {enemyHp:next.hp, nextEnemy:now+next.delay, enter:now,
+  nextStrike:now+950, burnTicks:0, message:next.name+' 출현!'});
+}
+
+function mineDodge() {
+ const run = mineRun;
+ const now = performance.now();
+ if (!run?.active || now < run.dodgeAt || now >= run.nextEnemy) return;
+ run.dodgeAt = now + 3300;
+ run.dodgeUntil = now + 900;
+ run.message = '회피!';
+}
+
+function mineSkill() {
+ const run = mineRun;
+ const now = performance.now();
+ if (!run?.active || now < run.skillAt || now - run.start >= mineLimit) return;
+ run.skillAt = now + 5200;
+ run.skillUntil = now + 310;
+ const counter = now < run.counterUntil;
+ run.counterUntil = 0;
+ run.message = counter ? '완벽 회피 후 반격! 피해 1.65배' : '검 기술 적중!';
+ const stage = run.stage;
+ mineDamage(run.power * 3.1 * (counter ? 1.65 : 1), now);
+ if (!run.active || run.stage !== stage) return;
+ if (run.fire) {
+  run.burnTicks = 3;
+  run.burnAt = now + 600;
+  run.message += ' · 화상';
+ }
+ if (run.water) {
+  run.nextEnemy += 650;
+  run.message += ' · 둔화';
+ }
+}
+
+function mineTick(now) {
+ const run = mineRun;
+ if (!run?.active) return;
+ const enemy = mineEnemies[run.stage];
+ const left = mineLimit - (now - run.start);
+ if (left <= 0) {
+  mineSet('mineTime','0초');
+  mineFinish(false, now, '시간 초과. 대장간에서 검을 강화하거나 다시 도전하세요.');
+  return;
+ }
+ if (now >= run.nextEnemy) {
+  if (run.nextEnemy <= run.dodgeUntil) {
+   run.counterUntil = now + 3800;
+   run.message = '완벽 회피! 3.8초 안에 검 기술로 반격하세요.';
+  } else {
+   run.hp = Math.max(0, run.hp - enemy.damage);
+   run.playerHit = now + 220;
+   run.message = enemy.attack + '에 맞았습니다.';
+  }
+  run.nextEnemy = now + enemy.delay;
+ }
+ $('mineHp').value = run.hp;
+ mineSet('mineHealth', run.hp + ' / 100');
+ if (run.hp <= 0) {
+  mineFinish(false, now, '원정 실패. 공격이 닿기 직전에 회피해 보세요.');
+  mineDraw(now);
+  return;
+ }
+ if (now >= run.burnAt && run.burnTicks > 0) {
+  run.burnTicks--;
+  run.burnAt = now + 600;
+  mineDamage(run.power * .48, now);
+ }
+ if (run.active && now >= run.nextStrike) {
+  run.nextStrike = now + 1120;
+  mineDamage(run.power, now);
+ }
+ if (!run.active) {
+  mineDraw(now);
+  return;
+ }
+ const foe = mineEnemies[run.stage];
+ const timeToAttack = run.nextEnemy - now;
+ const warning = timeToAttack <= foe.windup;
+ mineSet('mineEnemy', `${run.stage+1}/3 · ${foe.name}`);
+ mineSet('mineTime', Math.ceil(left / 1000) + '초');
+ mineSet('mineNotice', warning ? `⚠ ${foe.attack}까지 ${Math.ceil(timeToAttack / 100) / 10}초` : run.message);
+ $('mineEnemyHp').value = 100 * run.enemyHp / foe.hp;
+ for (const [id, label, ready] of [['mineDodge','회피 · Q',run.dodgeAt],['mineSkill','검 기술 · E',run.skillAt]]) {
+  $(id).disabled = now < ready;
+  mineSet(id, now < ready ? `${label} (${((ready-now)/1000).toFixed(1)}초)` : label);
+ }
+ mineDraw(now);
+ mineFrame = requestAnimationFrame(mineTick);
+}
+
+function mineDraw(now) {
+ const ctx = mineContext;
+ const run = mineRun;
+ const stage = run?.stage || 0;
+ const enemy = mineEnemies[stage];
+ function polygon(points, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  points.forEach(([x,y], i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();
+  ctx.fill();
+ }
+ const glow = ctx.createRadialGradient(276,106,12,276,106,285);
+ glow.addColorStop(0,stage === 2 ? '#603632' : '#353b48');
+ glow.addColorStop(1,'#0b1015');
+ ctx.fillStyle = glow;
+ ctx.fillRect(0,0,560,225);
+ polygon([[0,0],[108,0],[121,38],[87,111],[59,157],[0,196]],'#131920');
+ polygon([[560,0],[475,0],[456,48],[505,120],[518,165],[560,193]],'#131920');
+ for (const x of [82,468]) {
+  polygon([[x-9,14],[x+15,14],[x+8,183],[x-17,183]],'#302521');
+  polygon([[x-9,14],[x-3,17],[x-11,174],[x-17,183]],'#634332');
+  ctx.fillStyle = '#f2a556';
+  ctx.fillRect(x-3,80,7,13);
+ }
+ polygon([[0,189],[112,170],[465,169],[560,187],[560,225],[0,225]],'#232127');
+ for (let i=0;i<30;i++) {
+  ctx.fillStyle = i%5===0 ? '#ffd08b99' : '#b7ada74d';
+  ctx.fillRect((i*83)%560,(i*41+now*(i%3+1)*.01)%173, i%5===0?2:1,1);
+ }
+ const playerX = run && now < run.dodgeUntil ? 122 : 158;
+ ctx.save();
+ ctx.translate(playerX,170);
+ polygon([[-24,0],[-14,-45],[8,-54],[22,-25],[17,0]],now < run?.playerHit ? '#e98b75' : '#373d4e');
+ polygon([[-18,-43],[-32,-11],[-13,-20],[-5,-44]],'#692c35');
+ polygon([[-12,-55],[-13,-69],[-2,-79],[14,-71],[15,-59],[4,-51]],'#b9ad9b');
+ polygon([[-9,-68],[12,-69],[15,-65],[-8,-62]],'#30333a');
+ const weapon = run?.weaponImage;
+ if (weapon?.complete && weapon.naturalWidth > 0) {
+  const scale = 75 / Math.max(weapon.naturalWidth, weapon.naturalHeight);
+  const width = weapon.naturalWidth * scale;
+  const height = weapon.naturalHeight * scale;
+  ctx.save();
+  ctx.translate(35,-43);
+  ctx.rotate(Math.PI / 5);
+  ctx.shadowColor = run.color;
+  ctx.shadowBlur = 9;
+  ctx.drawImage(weapon,-width/2,-height/2,width,height);
+  ctx.restore();
+ } else {
+ polygon([[14,-25],[45,-71],[50,-73],[50,-64],[22,-22]],run?.color || '#ffd9a4');
+ polygon([[9,-32],[27,-20],[24,-16],[7,-27]],'#966544');
+ }
+ ctx.restore();
+ const enemyY = stage===0 ? 126+Math.sin(now/200)*6 : 172;
+ ctx.save();
+ ctx.translate(398,enemyY);
+ if (run?.active && run.nextEnemy-now <= enemy.windup) {
+  ctx.strokeStyle = '#ff8c63';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0,stage===0?38:4,stage===2?63:46,.14,Math.PI-.14);
+  ctx.stroke();
+ }
+ if (!run || run.enemyHp > 0) {
+  const main = now < run?.hitUntil ? '#fff1ae' : enemy.color;
+  if (stage===0) {
+   polygon([[-65,-23],[-35,-26],[-10,-7],[-11,-23],[0,-13],[12,-23],[11,-7],[38,-26],[66,-23],[45,10],[26,3],[0,20],[-28,3],[-48,10]],main);
+   polygon([[-10,-6],[10,-6],[9,6],[-9,6]],'#302336');
+  } else if (stage===1) {
+   polygon([[-39,-25],[-20,-79],[14,-64],[40,-26],[14,0],[-11,-3]],main);
+   polygon([[-20,-79],[3,-30],[-11,-3],[-39,-25]],'#345e68');
+   polygon([[14,-64],[3,-30],[40,-26]],'#a4ded0');
+  } else {
+   polygon([[-56,-9],[-55,-48],[-36,-68],[-20,-61],[-15,-89],[14,-96],[31,-71],[49,-66],[64,-34],[62,-6],[40,-2],[32,-19],[-31,-20],[-32,-2]],'#70615a');
+   polygon([[-34,-24],[-36,-55],[-16,-72],[17,-74],[39,-52],[35,-25],[17,-14],[-17,-15]],'#96806b');
+   polygon([[-17,-43],[0,-62],[21,-44],[6,-26]],main);
+   polygon([[-10,-76],[14,-79],[16,-74],[-8,-71]],main);
+  }
+ }
+ ctx.restore();
+ if (run && now < run.skillUntil) {
+  ctx.strokeStyle = run.color;
+  ctx.lineWidth = 6;
+  ctx.shadowColor = run.color;
+  ctx.shadowBlur = 20;
+  ctx.beginPath();
+  ctx.moveTo(191,138);
+  ctx.quadraticCurveTo(291,42,452,115);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+ }
+}
+
+function archiveMineSword(w) {
+ if (!w.mineRecord) return;
+ const archive = Array.isArray(s.mineArchive) ? s.mineArchive : [];
+ s.mineArchive = [{...w.mineRecord, name:weaponTitle(w), lv:w.lv, broken:true}, ...archive];
+}
+
+mineEntry.addEventListener('click',openMine);
+$('mineStart').addEventListener('click',beginMine);
+$('mineClose').addEventListener('click',()=>mineDialog.close());
+$('mineDodge').addEventListener('click',mineDodge);
+$('mineSkill').addEventListener('click',mineSkill);
+mineDialog.addEventListener('close',()=>{
+ if (mineDialog.open) return;
+ cancelAnimationFrame(mineFrame);
+ mineRun = null;
+ mineEntry.focus();
+});
+mineDialog.addEventListener('keydown',event=>{
+ event.stopPropagation();
+ if (event.repeat) return;
+ if (event.code === 'KeyQ') mineDodge();
+ if (event.code === 'KeyE') mineSkill();
+});
+
 view('login');
 if(forgePopupMode&&$('loginName').value.trim().length>=2)loginEnter();
 })();
